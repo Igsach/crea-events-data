@@ -1,0 +1,38 @@
+name: Crea Events Daily Discovery Scan
+
+on:
+  schedule:
+    # रोज सकाळी 06:00 IST (00:30 UTC)
+    - cron: '30 0 * * *'
+  workflow_dispatch: # Hostinger वरील 'Scan Now' बटणासाठी
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-events:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Private Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r scraper/requirements.txt
+
+      - name: Run Crea Events Scraper
+        run: |
+          python scraper/main.py
+
+      - name: Commit & Push Updated JSON Data
+        run: |
+          git config --global user.name "Crea Events Bot"
+          git config --global user.email "bot@crea-events.local"
+          git add data/*.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update discovered events [skip ci]" && git push)
