@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/api/events.php", "destination": "/api/events" },
+    { "source": "/api/status.php", "destination": "/api/status" },
+    { "source": "/api/update-status.php", "destination": "/api/update-status" },
+    { "source": "/api/sources.php", "destination": "/api/sources" },
+    { "source": "/api/scan-status.php", "destination": "/api/scan-status" },
+    { "source": "/api/scan-now.php", "destination": "/api/scan-now" }
+  ]
+}
