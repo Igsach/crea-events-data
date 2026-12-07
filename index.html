@@ -2,2416 +2,418 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crea Events — Discover Opportunities. Never Miss an Event.</title>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Crea Events — Mumbai & Pune Events</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            pink: '#EC4899',
-                            deepPink: '#DB2777',
-                            lightPink: '#FCE7F3',
-                            softBg: '#FFF7FB',
-                            purple: '#8B5CF6',
-                            deepPurple: '#6D28D9',
-                            lightPurple: '#F3E8FF',
-                            text: '#1F172A',
-                            muted: '#64748B',
-                            border: '#F1E4EF',
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 4px 20px -2px rgba(236, 72, 153, 0.06), 0 2px 6px -1px rgba(139, 92, 246, 0.04)',
-                        'card': '0 1px 3px rgba(31, 23, 42, 0.03), 0 6px 16px -4px rgba(236, 72, 153, 0.07)',
-                        'glow': '0 8px 25px -5px rgba(236, 72, 153, 0.25)',
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        body {
-            background-color: #FFF7FB;
-            color: #1F172A;
-            font-family: 'Inter', sans-serif;
+        html, body {
+            max-width: 100%;
             overflow-x: hidden;
+            background-color: #FAFAFC;
+            color: #111827;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         h1, h2, h3, .font-display {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
         }
-        /* Custom Subtle Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        .card-clean {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: all 0.16s ease;
         }
-        ::-webkit-scrollbar-track {
-            background: #FFF7FB;
+        .card-clean:hover {
+            border-color: #C4B5FD;
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.08);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #E9D5E6;
-            border-radius: 9999px;
+        .pill-active {
+            background-color: #7C3AED;
+            color: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(124, 58, 237, 0.25);
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #EC4899;
+        .pb-safe {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
         }
-        .brand-gradient {
-            background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%);
-        }
-        .brand-gradient-soft {
-            background: linear-gradient(135deg, #FCE7F3 0%, #F3E8FF 100%);
-        }
-        .brand-text-gradient {
-            background: linear-gradient(135deg, #DB2777 0%, #6D28D9 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-item-active {
-            background: linear-gradient(135deg, #FCE7F3 0%, #F3E8FF 100%);
-            color: #6D28D9;
-            font-weight: 600;
-            border: 1px solid rgba(236, 72, 153, 0.2);
-        }
-        .nav-item-active i {
-            color: #EC4899;
-        }
-        /* Smooth Drawer & Modal Transitions */
-        .drawer-backdrop {
-            transition: opacity 0.25s ease;
-        }
-        .drawer-panel {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .bottom-sheet {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        /* Hide scrollbar for horizontal chips on mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+<body class="antialiased pb-24 sm:pb-16">
 
-    <!-- Toast Notification Container (Replaces alert) -->
-    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- Mobile Slide-Out Navigation Backdrop -->
-    <div id="mobile-nav-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden drawer-backdrop opacity-0"></div>
-
-    <!-- App Wrapper -->
-    <div class="min-h-screen flex flex-col lg:flex-row">
-
-        <!-- FIXED / COLLAPSIBLE LEFT SIDEBAR -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-brand-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out shrink-0">
-            <!-- Brand Header -->
-            <div class="p-5 border-b border-brand-border flex items-center justify-between">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('overview')">
-                    <div class="w-10 h-10 rounded-2xl brand-gradient flex items-center justify-center text-white shadow-glow shrink-0">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2L14.8 8.8L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.8L12 2Z"/>
-                        </svg>
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <!-- Brand -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-purple-600 flex items-center justify-center text-white font-display font-bold shadow-xs">
+                        CE
                     </div>
                     <div>
-                        <span class="font-display font-extrabold text-xl tracking-tight text-brand-text block leading-none">Crea Events</span>
-                        <span class="text-[11px] font-medium text-brand-muted mt-1 block">Personal Discovery Hub</span>
+                        <span class="font-display font-bold text-lg text-gray-900 block leading-none">Crea Events</span>
+                        <span class="text-xs text-gray-500 mt-0.5 block">Mumbai & Pune Opportunities</span>
                     </div>
                 </div>
-                <button onclick="toggleMobileNav(false)" class="lg:hidden p-2 rounded-xl text-brand-muted hover:bg-pink-50 hover:text-brand-pink">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+
+                <button onclick="loadEvents()" id="refresh-btn" class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold active:scale-95">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
                 </button>
             </div>
 
-            <!-- Navigation Links (All 16 Required Items) -->
-            <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-                <!-- Populated dynamically via JS to maintain active state and counts cleanly -->
-            </nav>
-
-            <!-- Sidebar Footer: Hostinger + GitHub Private Sync Status -->
-            <div class="p-4 border-t border-brand-border bg-brand-softBg/60">
-                <div class="bg-white rounded-2xl p-3 border border-brand-border shadow-xs">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-semibold text-brand-text flex items-center gap-1.5">
-                            <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            GitHub Bridge
-                        </span>
-                        <button onclick="openArchitectureModal()" class="text-[11px] font-semibold text-brand-purple hover:underline">Setup Guide</button>
-                    </div>
-                    <p id="sidebar-sync-text" class="text-[11px] text-brand-muted leading-relaxed">
-                        Awaiting PHP bridge connection (`/api/events.php`)
-                    </p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- MAIN WORKSPACE -->
-        <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
-
-            <!-- TOP NAVIGATION HEADER -->
-            <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-brand-border px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 flex-1 min-w-0">
-                    <!-- Mobile Menu Button -->
-                    <button onclick="toggleMobileNav(true)" aria-label="Open Navigation" class="lg:hidden p-2.5 rounded-xl border border-brand-border text-brand-text hover:bg-pink-50 active:scale-95 transition">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
+            <!-- City Slider + Search -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
+                <!-- Mumbai / Pune City Slider -->
+                <div class="inline-flex items-center p-1 rounded-xl bg-gray-100 border border-gray-200 gap-1">
+                    <button onclick="setCity('all')" data-city="all" class="city-btn flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                        All (Mumbai + Pune)
                     </button>
-
-                    <!-- Mobile Brand Title -->
-                    <span class="lg:hidden font-display font-bold text-lg text-brand-text truncate">Crea Events</span>
-
-                    <!-- Global Search Input (Desktop & Tablet) -->
-                    <div class="hidden sm:flex items-center flex-1 max-w-md relative">
-                        <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 pointer-events-none"></i>
-                        <input
-                            id="global-search-input"
-                            type="text"
-                            placeholder="Search events, organizers, sources, cities..."
-                            oninput="handleGlobalSearch(this.value)"
-                            class="w-full pl-10 pr-9 py-2 bg-brand-softBg border border-brand-border rounded-xl text-sm text-brand-text placeholder:text-brand-muted focus:outline-none focus:border-brand-pink focus:bg-white focus:ring-2 focus:ring-pink-500/15 transition"
-                        />
-                        <button id="clear-global-search" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 p-1 text-brand-muted hover:text-brand-pink">
-                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Right Header Controls -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <!-- Last Successful Scan Indicator (Desktop) -->
-                    <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-softBg border border-brand-border text-xs text-brand-muted">
-                        <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-purple"></i>
-                        <span>Last scan: <strong id="header-last-scan" class="font-semibold text-brand-text">Never</strong></span>
-                    </div>
-
-                    <!-- Manual Scan Now Trigger -->
-                    <button id="scan-now-btn" onclick="triggerManualScan()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl brand-gradient text-white text-xs sm:text-sm font-semibold shadow-glow hover:opacity-95 active:scale-[0.98] transition cursor-pointer">
-                        <i data-lucide="radar" id="scan-btn-icon" class="w-4 h-4"></i>
-                        <span>Scan Now</span>
+                    <button onclick="setCity('Mumbai')" data-city="Mumbai" class="city-btn flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
+                        Mumbai
                     </button>
-
-                    <!-- Notification Center Trigger -->
-                    <button onclick="toggleNotificationDrawer(true)" aria-label="Notifications" class="relative p-2.5 rounded-xl bg-white border border-brand-border text-brand-text hover:bg-pink-50 hover:border-pink-200 transition">
-                        <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                        <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brand-pink text-white text-[10px] font-bold flex items-center justify-center">0</span>
-                    </button>
-
-                    <!-- Private Owner Profile Badge -->
-                    <button onclick="navigateTo('settings')" title="Private Workspace Settings" class="flex items-center gap-2 p-1.5 sm:pr-3 rounded-xl bg-brand-softBg border border-brand-border hover:border-purple-300 transition">
-                        <div class="w-7 h-7 rounded-lg brand-gradient-soft border border-pink-200 flex items-center justify-center text-brand-deepPurple font-display font-bold text-xs">
-                            CE
-                        </div>
-                        <span class="hidden md:inline text-xs font-semibold text-brand-text">Owner</span>
+                    <button onclick="setCity('Pune')" data-city="Pune" class="city-btn flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
+                        Pune
                     </button>
                 </div>
-            </header>
 
-            <!-- MOBILE SEARCH BAR (Shown below header on <640px) -->
-            <div class="sm:hidden px-4 py-2.5 bg-white border-b border-brand-border">
-                <div class="relative flex items-center">
-                    <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3 pointer-events-none"></i>
+                <!-- Search Input -->
+                <div class="relative flex-1 sm:w-64">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input
-                        id="mobile-search-input"
+                        id="search-input"
                         type="text"
-                        placeholder="Search events, hackathons, organizers..."
-                        oninput="handleGlobalSearch(this.value)"
-                        class="w-full pl-9 pr-8 py-2 bg-brand-softBg border border-brand-border rounded-xl text-sm text-brand-text placeholder:text-brand-muted focus:outline-none focus:border-brand-pink focus:bg-white transition"
+                        oninput="setSearch(this.value)"
+                        placeholder="Search event, hackathon..."
+                        class="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-purple-600"
                     />
                 </div>
-            </div>
 
-            <!-- DYNAMIC MAIN CONTENT CONTAINER -->
-            <main id="main-content" class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto">
-                <!-- Views are rendered cleanly here -->
-            </main>
-
-        </div>
-    </div>
-
-    <!-- MOBILE BOTTOM NAVIGATION (Thumb-friendly quick access) -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-brand-border px-2 py-1.5 flex items-center justify-around">
-        <button onclick="navigateTo('overview')" data-bottom-nav="overview" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-brand-muted">
-            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium mt-0.5">Overview</span>
-        </button>
-        <button onclick="navigateTo('all-events')" data-bottom-nav="all-events" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-brand-muted">
-            <i data-lucide="compass" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium mt-0.5">Explore</span>
-        </button>
-        <button onclick="navigateTo('calendar')" data-bottom-nav="calendar" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-brand-muted">
-            <i data-lucide="calendar" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium mt-0.5">Calendar</span>
-        </button>
-        <button onclick="navigateTo('saved')" data-bottom-nav="saved" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-brand-muted">
-            <i data-lucide="bookmark" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium mt-0.5">Saved</span>
-        </button>
-        <button onclick="navigateTo('registered')" data-bottom-nav="registered" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-brand-muted">
-            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium mt-0.5">Registered</span>
-        </button>
-    </nav>
-
-    <!-- RIGHT-SIDE NOTIFICATION DRAWER -->
-    <div id="notif-backdrop" onclick="toggleNotificationDrawer(false)" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 hidden opacity-0 drawer-backdrop"></div>
-    <aside id="notif-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-md bg-white border-l border-brand-border shadow-2xl transform translate-x-full drawer-panel flex flex-col">
-        <div class="p-5 border-b border-brand-border flex items-center justify-between">
-            <div>
-                <h2 class="font-display font-bold text-lg text-brand-text">Notifications</h2>
-                <p class="text-xs text-brand-muted">Discovery alerts, deadlines & scraper health</p>
-            </div>
-            <div class="flex items-center gap-2">
-                <button onclick="markAllNotificationsRead()" class="text-xs font-semibold text-brand-purple hover:underline px-2 py-1">Mark all read</button>
-                <button onclick="toggleNotificationDrawer(false)" class="p-2 rounded-xl text-brand-muted hover:bg-pink-50 hover:text-brand-pink">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button onclick="loadEvents()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold hover:bg-purple-700 active:scale-95 transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
                 </button>
             </div>
         </div>
-        <div id="notif-list" class="flex-1 overflow-y-auto p-4 space-y-3">
-            <!-- Notification items or empty state -->
-        </div>
-        <div class="p-4 border-t border-brand-border bg-brand-softBg flex items-center justify-between">
-            <span class="text-xs text-brand-muted flex items-center gap-1.5">
-                <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-pink"></i>
-                Daily Digest: <strong id="notif-digest-status" class="text-brand-text">Enabled</strong>
-            </span>
-            <button onclick="clearAllNotifications()" class="text-xs font-semibold text-rose-600 hover:underline">Clear All</button>
-        </div>
-    </aside>
 
-    <!-- EVENT DETAILS MODAL / SIDE PANEL -->
-    <div id="event-modal-backdrop" onclick="closeEventModal()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div id="event-modal-card" onclick="event.stopPropagation()" class="bg-white rounded-3xl border border-brand-border shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
-            <!-- Populated dynamically when clicking View Event or Calendar Marker -->
-        </div>
-    </div>
-
-    <!-- MOBILE FILTER BOTTOM SHEET -->
-    <div id="mobile-filter-backdrop" onclick="toggleMobileFilters(false)" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden lg:hidden">
-        <div id="mobile-filter-sheet" onclick="event.stopPropagation()" class="fixed bottom-0 inset-x-0 bg-white rounded-t-3xl border-t border-brand-border max-h-[85vh] overflow-y-auto p-5 bottom-sheet translate-y-full">
-            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display font-bold text-lg text-brand-text">Filter Opportunities</h3>
-                <button onclick="resetFilters(); toggleMobileFilters(false);" class="text-xs font-semibold text-brand-pink">Reset All</button>
-            </div>
-            <div id="mobile-filter-controls" class="space-y-4">
-                <!-- Cloned filter inputs for mobile bottom sheet -->
-            </div>
-            <button onclick="toggleMobileFilters(false)" class="mt-6 w-full py-3 rounded-xl brand-gradient text-white font-semibold text-sm shadow-glow">
-                Show Matching Events
+        <!-- Desktop Tab Bar (Hidden on Mobile because Mobile uses Bottom App Navigation) -->
+        <div class="hidden sm:flex max-w-6xl mx-auto px-6 pb-2.5 items-center gap-2">
+            <button onclick="setTab('all')" data-tab="all" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">
+                All Events (<span class="count-all">0</span>)
+            </button>
+            <button onclick="setTab('saved')" data-tab="saved" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">
+                Saved (<span class="count-saved">0</span>)
+            </button>
+            <button onclick="setTab('registered')" data-tab="registered" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">
+                Registered (<span class="count-registered">0</span>)
             </button>
         </div>
-    </div>
+    </header>
 
-    <!-- HOSTINGER + GITHUB ARCHITECTURE & BACKEND CODE MODAL -->
-    <div id="arch-modal-backdrop" onclick="closeArchitectureModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl border border-brand-border shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="p-6 border-b border-brand-border flex items-center justify-between bg-brand-softBg">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-brand-deepPurple mb-1">
-                        Hostinger + Private GitHub Architecture
-                    </span>
-                    <h2 class="font-display font-bold text-xl text-brand-text">Crea Events Deployment & Backend Bridge</h2>
-                </div>
-                <button onclick="closeArchitectureModal()" class="p-2 rounded-xl bg-white border border-brand-border text-brand-muted hover:text-brand-pink">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-6 overflow-y-auto space-y-6 text-sm text-brand-text">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-2xl bg-brand-softBg border border-brand-border">
-                        <div class="font-display font-bold text-brand-deepPink mb-1">1. Private GitHub Repo</div>
-                        <p class="text-xs text-brand-muted leading-relaxed">Runs daily GitHub Actions Python scrapers and commits structured JSON files (`data/events.json`, `data/sources.json`, `data/user_status.json`).</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-brand-softBg border border-brand-border">
-                        <div class="font-display font-bold text-brand-deepPurple mb-1">2. Hostinger PHP Bridge</div>
-                        <p class="text-xs text-brand-muted leading-relaxed">Server-side PHP endpoints authenticate your single-user session and read/write private GitHub JSON via PAT without exposing tokens.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-brand-softBg border border-brand-border">
-                        <div class="font-display font-bold text-brand-text mb-1">3. Crea Events Frontend</div>
-                        <p class="text-xs text-brand-muted leading-relaxed">Hosted on your Hostinger subdomain. Fetches live JSON from `/api/*.php` and renders real discoveries with zero fabricated data.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base mb-2">Production Folder Structure</h3>
-                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-2xl text-xs overflow-x-auto leading-relaxed">crea-events/
-├── index.html                  # Single-page Crea Events frontend (Hostinger public_html)
-├── api/
-│   ├── config.php              # GitHub PAT, repo owner/name, owner password hash, CSRF secret
-│   ├── auth.php                # Single-user session & CSRF validation middleware
-│   ├── events.php              # GET /api/events.php -> Reads private data/events.json
-│   ├── status.php              # GET /api/status.php -> Reads personal saved/registered statuses
-│   ├── update-status.php       # POST /api/update-status.php -> Commits status update via GitHub Contents API
-│   ├── sources.php             # GET /api/sources.php -> Reads connector health & scan logs
-│   ├── scan-status.php         # GET /api/scan-status.php -> Reads latest GitHub Actions run status
-│   └── scan-now.php            # POST /api/scan-now.php -> Triggers GitHub workflow_dispatch
-└── README.md</pre>
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="font-display font-bold text-base">PHP Secure Bridge Reference (`api/update-status.php` & `api/events.php`)</h3>
-                        <button onclick="copyBackendSnippet()" class="px-3 py-1 rounded-lg bg-pink-50 text-brand-deepPink text-xs font-semibold hover:bg-pink-100">Copy PHP Code</button>
-                    </div>
-                    <pre id="php-reference-code" class="bg-slate-900 text-pink-200 p-4 rounded-2xl text-xs overflow-x-auto leading-relaxed">&lt;?php
-// api/config.php (Store outside webroot or protect via .htaccess)
-define('GITHUB_TOKEN', getenv('CREA_GITHUB_PAT'));
-define('GITHUB_REPO',  'your-username/crea-events-private-data');
-define('GITHUB_BRANCH','main');
-
-// api/events.php
-header('Content-Type: application/json');
-require_once __DIR__ . '/auth.php'; // Verifies single-user session
-
-$ch = curl_init("https://api.github.com/repos/" . GITHUB_REPO . "/contents/data/events.json?ref=" . GITHUB_BRANCH);
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . GITHUB_TOKEN,
-        "Accept: application/vnd.github.raw+json",
-        "User-Agent: Crea-Events-Hostinger-Bridge"
-    ]
-]);
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-http_response_code($httpCode === 200 ? 200 : 502);
-echo $httpCode === 200 ? $response : json_encode(["events" => [], "error" => "Unable to reach private repository"]);
-?&gt;</pre>
-                </div>
-            </div>
+    <!-- Main Cards Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6">
+        <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Event cards render here -->
         </div>
-    </div>
+    </main>
 
-    <!-- APPLICATION LOGIC (100% REAL DATA ARCHITECTURE, ZERO FAKE EVENTS) -->
+    <!-- Mobile App-Style Fixed Bottom Navigation Bar -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+        <div class="grid grid-cols-3 h-16">
+            <button onclick="setTab('all')" data-mobile-tab="all" class="mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95">
+                <div class="relative">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <span>Events (<span class="count-all">0</span>)</span>
+            </button>
+
+            <button onclick="setTab('saved')" data-mobile-tab="saved" class="mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95">
+                <div class="relative">
+                    <i data-lucide="bookmark" class="w-5 h-5"></i>
+                </div>
+                <span>Saved (<span class="count-saved">0</span>)</span>
+            </button>
+
+            <button onclick="setTab('registered')" data-mobile-tab="registered" class="mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95">
+                <div class="relative">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <span>Registered (<span class="count-registered">0</span>)</span>
+            </button>
+        </div>
+    </nav>
+
     <script>
-        /**
-         * Crea Events — Frontend State & Controller
-         * Strictly enforces:
-         * - Zero fabricated sample events, organizers, URLs, or fake statistics.
-         * - Live integration with Hostinger PHP API bridge (/api/*.php) backed by private GitHub JSON.
-         * - Graceful fallback & honest empty states when backend endpoints are not yet connected.
-         */
-
-        const NAVIGATION_ITEMS = [
-            { id: 'overview', label: 'Overview', icon: 'layout-dashboard', group: 'Core' },
-            { id: 'all-events', label: 'All Events', icon: 'compass', group: 'Core' },
-            { id: 'hackathons', label: 'Hackathons', icon: 'code-2', category: 'Hackathons', group: 'Categories' },
-            { id: 'ai-tech', label: 'AI & Technology', icon: 'cpu', category: 'AI & Technology', group: 'Categories' },
-            { id: 'ui-ux', label: 'UI/UX & Design', icon: 'figma', category: 'UI/UX & Design', group: 'Categories' },
-            { id: 'college', label: 'College Events', icon: 'graduation-cap', category: 'College Events', group: 'Categories' },
-            { id: 'government', label: 'Government Events', icon: 'landmark', category: 'Government Events', group: 'Categories' },
-            { id: 'company', label: 'Company Events', icon: 'building-2', category: 'Company Events', group: 'Categories' },
-            { id: 'competitions', label: 'Competitions', icon: 'trophy', category: 'Competitions', group: 'Categories' },
-            { id: 'conferences', label: 'Conferences & Meetups', icon: 'users', category: 'Conferences & Meetups', group: 'Categories' },
-            { id: 'saved', label: 'Saved Events', icon: 'bookmark', group: 'Personal' },
-            { id: 'registered', label: 'Registered Events', icon: 'check-circle-2', group: 'Personal' },
-            { id: 'attended', label: 'Attended Events', icon: 'award', group: 'Personal' },
-            { id: 'calendar', label: 'Calendar', icon: 'calendar', group: 'Tools' },
-            { id: 'sources', label: 'Sources & Monitoring', icon: 'radio', group: 'System' },
-            { id: 'settings', label: 'Settings', icon: 'settings', group: 'System' },
-        ];
-
-        // Supported Source Connectors Registry (Default inactive until verified by backend scan)
-        const REGISTERED_SOURCES_CATALOG = [
-            { id: 'devfolio', name: 'Devfolio', url: 'https://devfolio.co', category: 'Hackathons' },
-            { id: 'unstop', name: 'Unstop', url: 'https://unstop.com', category: 'Competitions & Hackathons' },
-            { id: 'devpost', name: 'Devpost', url: 'https://devpost.com', category: 'Hackathons' },
-            { id: 'mlh', name: 'MLH (Major League Hacking)', url: 'https://mlh.io', category: 'Hackathons' },
-            { id: 'luma', name: 'Luma', url: 'https://lu.ma', category: 'Conferences & Meetups' },
-            { id: 'eventbrite', name: 'Eventbrite', url: 'https://eventbrite.com', category: 'Conferences & Meetups' },
-            { id: 'hackerearth', name: 'HackerEarth', url: 'https://hackerearth.com', category: 'Hackathons' },
-            { id: 'hack2skill', name: 'Hack2Skill', url: 'https://hack2skill.com', category: 'Hackathons' },
-            { id: 'dorahacks', name: 'DoraHacks', url: 'https://dorahacks.io', category: 'Web3 & AI Hackathons' },
-            { id: 'f6s', name: 'F6S', url: 'https://f6s.com', category: 'Startup Competitions' },
-            { id: 'google-events', name: 'Google Events', url: 'https://events.withgoogle.com', category: 'Company Events' },
-            { id: 'microsoft-events', name: 'Microsoft Events', url: 'https://events.microsoft.com', category: 'Company Events' },
-            { id: 'openai-events', name: 'OpenAI Events', url: 'https://openai.com', category: 'AI & Technology' },
-            { id: 'nvidia-events', name: 'NVIDIA Events', url: 'https://nvidia.com/en-us/events', category: 'AI & Technology' },
-            { id: 'aws-events', name: 'AWS Events', url: 'https://aws.amazon.com/events', category: 'Company Events' },
-            { id: 'github-events', name: 'GitHub Events', url: 'https://github.com/events', category: 'Company Events' },
-            { id: 'adobe-events', name: 'Adobe Events', url: 'https://adobe.com/events.html', category: 'UI/UX & Design' },
-            { id: 'canva-events', name: 'Canva Events', url: 'https://canva.com', category: 'UI/UX & Design' },
-            { id: 'meta-events', name: 'Meta Events', url: 'https://meta.com', category: 'Company Events' },
-            { id: 'mygov', name: 'MyGov India', url: 'https://innovateindia.mygov.in', category: 'Government Events' },
-            { id: 'indiaai', name: 'IndiaAI', url: 'https://indiaai.gov.in', category: 'Government Events' },
-            { id: 'meity', name: 'MeitY Startup Hub', url: 'https://meitystartuphub.in', category: 'Government Events' },
-            { id: 'aicte', name: 'AICTE Initiatives', url: 'https://aicte-india.org', category: 'Government Events' },
-            { id: 'sih', name: 'Smart India Hackathon', url: 'https://sih.gov.in', category: 'Government Events' },
-            { id: 'iit-nit-iiit', name: 'IIT / NIT / IIIT Techfests', url: 'https://academic-portals', category: 'College Events' }
-        ];
-
-        const CATEGORY_COLORS = {
-            'Hackathons': { bg: 'bg-pink-100', text: 'text-pink-700', dot: 'bg-pink-500', border: 'border-pink-200' },
-            'AI & Technology': { bg: 'bg-purple-100', text: 'text-purple-700', dot: 'bg-purple-500', border: 'border-purple-200' },
-            'UI/UX & Design': { bg: 'bg-fuchsia-100', text: 'text-fuchsia-700', dot: 'bg-fuchsia-500', border: 'border-fuchsia-200' },
-            'College Events': { bg: 'bg-indigo-100', text: 'text-indigo-700', dot: 'bg-indigo-500', border: 'border-indigo-200' },
-            'Government Events': { bg: 'bg-amber-100', text: 'text-amber-800', dot: 'bg-amber-500', border: 'border-amber-200' },
-            'Company Events': { bg: 'bg-sky-100', text: 'text-sky-700', dot: 'bg-sky-500', border: 'border-sky-200' },
-            'Competitions': { bg: 'bg-rose-100', text: 'text-rose-700', dot: 'bg-rose-500', border: 'border-rose-200' },
-            'Conferences & Meetups': { bg: 'bg-violet-100', text: 'text-violet-700', dot: 'bg-violet-500', border: 'border-violet-200' },
-        };
-
-        // Central Application State (Strictly Empty Until Real Backend Data Loads)
         const state = {
-            activeView: 'overview',
-            isLoading: true,
-            apiConnected: false,
-            apiError: null,
-            csrfToken: '',
-            events: [], // Real events loaded from GET /api/events.php
-            userStatus: {}, // Map of eventId -> { saved: bool, status: 'not_registered'|'registered'|'attended'|'not_participating', updated_at: string }
-            sources: REGISTERED_SOURCES_CATALOG.map(s => ({
-                ...s,
-                enabled: false,
-                connector_exists: false,
-                status: 'not_configured',
-                last_scanned: null,
-                events_discovered: 0,
-                last_result: 'Connector not yet run',
-                error_details: null
-            })),
-            scanMeta: {
-                last_successful_scan: null,
-                next_scheduled_scan: 'Daily at 06:00 IST (GitHub Actions)',
-                is_scanning: false,
-                history: []
-            },
-            notifications: [],
-            filters: {
-                search: '',
-                category: 'all',
-                mode: 'all', // online, offline, hybrid
-                pricing: 'all', // free, paid
-                regState: 'all', // open, closed
-                timeframe: 'all', // upcoming, deadline_soon
-                location: '',
-                organizer: 'all',
-                source: 'all',
-                sortBy: 'newest' // newest, upcoming, deadline, alpha
-            },
-            calendar: {
-                viewMode: 'month', // 'month' | 'week'
-                currentDate: new Date(),
-                filterCategory: 'all',
-                filterPersonal: 'all' // all, saved, registered
-            },
-            settings: {
-                appName: 'Crea Events',
-                ownerName: 'Private Owner',
-                timezone: 'Asia/Kolkata',
-                dateFormat: 'DD MMM YYYY',
-                notificationEmail: '',
-                dailyDigest: true,
-                notifyNewEvents: true,
-                notifyDeadlines: true,
-                scanSchedule: '0 6 * * * (06:00 AM IST)',
-                preferredCategories: ['Hackathons', 'AI & Technology', 'UI/UX & Design'],
-                preferFreeOnly: false,
-                preferOnline: false,
-                preferredLocations: 'India, Remote'
-            }
+            events: [],
+            city: 'all',      // 'all' | 'Mumbai' | 'Pune'
+            tab: 'all',       // 'all' | 'saved' | 'registered'
+            search: '',
+            userStatus: {},   // Saved locally in browser LocalStorage + Cookies
+            loading: true
         };
 
-        // Load locally cached user preferences (not fake events)
-        function loadSavedPreferences() {
+        // Load saved/registered status from browser storage
+        function loadLocalStatus() {
             try {
-                const savedPrefs = localStorage.getItem('crea_events_settings_v1');
-                if (savedPrefs) {
-                    state.settings = { ...state.settings, ...JSON.parse(savedPrefs) };
+                const raw = localStorage.getItem('crea_simple_status');
+                if (raw) state.userStatus = JSON.parse(raw);
+            } catch (e) {}
+        }
+
+        function saveLocalStatus() {
+            try {
+                const str = JSON.stringify(state.userStatus);
+                localStorage.setItem('crea_simple_status', str);
+                document.cookie = `crea_simple_status=${encodeURIComponent(str)}; path=/; max-age=31536000; SameSite=Lax`;
+            } catch (e) {}
+        }
+
+        function getStatus(id) {
+            return state.userStatus[id] || { saved: false, registered: false };
+        }
+
+        function toggleSaved(id) {
+            const cur = getStatus(id);
+            state.userStatus[id] = { ...cur, saved: !cur.saved };
+            saveLocalStatus();
+            render();
+        }
+
+        function toggleRegistered(id) {
+            const cur = getStatus(id);
+            state.userStatus[id] = { ...cur, registered: !cur.registered };
+            saveLocalStatus();
+            render();
+        }
+
+        // Load real events directly from data/events.json
+        async function loadEvents() {
+            state.loading = true;
+            render();
+
+            try {
+                let res = await fetch('./data/events.json?t=' + Date.now());
+                if (!res.ok) {
+                    res = await fetch('/api/events');
+                }
+                if (res.ok) {
+                    const json = await res.json();
+                    state.events = Array.isArray(json.events) ? json.events : (Array.isArray(json) ? json : []);
                 }
             } catch (e) {
-                console.warn('Could not read local settings:', e);
+                state.events = [];
+            } finally {
+                state.loading = false;
+                render();
             }
         }
 
-        // Toast Notification System (Zero alert() calls)
-        function showToast(title, message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const id = 'toast-' + Date.now();
-            const styles = {
-                success: 'border-emerald-200 bg-white text-slate-900',
-                error: 'border-rose-200 bg-white text-slate-900',
-                info: 'border-pink-200 bg-white text-slate-900'
-            };
-            const icons = {
-                success: '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>',
-                error: '<i data-lucide="alert-circle" class="w-5 h-5 text-rose-500 shrink-0"></i>',
-                info: '<i data-lucide="sparkles" class="w-5 h-5 text-brand-pink shrink-0"></i>'
-            };
-
-            const toastEl = document.createElement('div');
-            toastEl.id = id;
-            toastEl.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-lg flex items-start gap-3 transition-all duration-300 transform translate-y-0 ${styles[type] || styles.info}`;
-            toastEl.innerHTML = `
-                ${icons[type] || icons.info}
-                <div class="flex-1 min-w-0">
-                    <p class="text-xs font-bold text-brand-text">${escapeHtml(title)}</p>
-                    <p class="text-xs text-brand-muted mt-0.5 leading-relaxed">${escapeHtml(message)}</p>
-                </div>
-                <button onclick="document.getElementById('${id}')?.remove()" class="text-slate-400 hover:text-slate-600">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            `;
-            container.appendChild(toastEl);
-            lucide.createIcons();
-            setTimeout(() => {
-                toastEl.classList.add('opacity-0', 'translate-x-4');
-                setTimeout(() => toastEl.remove(), 300);
-            }, 4200);
+        function setCity(city) {
+            state.city = city;
+            render();
         }
 
-        // Security Helper: Escape HTML to prevent XSS from scraped fields
+        function setTab(tab) {
+            state.tab = tab;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            render();
+        }
+
+        function setSearch(val) {
+            state.search = val.trim().toLowerCase();
+            render();
+        }
+
+        function formatDate(iso) {
+            if (!iso) return 'TBA';
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return iso;
+            return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
         function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
+            if (!str) return '';
             return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
+                .replace(/"/g, '&quot;');
         }
 
-        // Date Formatting Helper respecting Timezone & Date Format Setting
-        function formatDateDisplay(isoString) {
-            if (!isoString) return 'Not specified';
-            const date = new Date(isoString);
-            if (isNaN(date.getTime())) return escapeHtml(isoString);
-
-            try {
-                const options = { timeZone: state.settings.timezone || 'Asia/Kolkata' };
-                if (state.settings.dateFormat === 'YYYY-MM-DD') {
-                    return date.toLocaleDateString('en-CA', options);
-                } else if (state.settings.dateFormat === 'MM/DD/YYYY') {
-                    return date.toLocaleDateString('en-US', options);
-                }
-                return date.toLocaleDateString('en-GB', {
-                    ...options,
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric'
-                });
-            } catch (e) {
-                return date.toDateString();
-            }
-        }
-
-        function formatRelativeTime(isoString) {
-            if (!isoString) return 'Never';
-            const date = new Date(isoString);
-            if (isNaN(date.getTime())) return isoString;
-            const diffMins = Math.floor((Date.now() - date.getTime()) / 60000);
-            if (diffMins < 1) return 'Just now';
-            if (diffMins < 60) return `${diffMins}m ago`;
-            const diffHrs = Math.floor(diffMins / 60);
-            if (diffHrs < 24) return `${diffHrs}h ago`;
-            return formatDateDisplay(isoString);
-        }
-
-        // =========================================================================
-        // REAL BACKEND API INTEGRATION (Hostinger PHP Bridge -> Private GitHub JSON)
-        // =========================================================================
-        async function fetchBackendData() {
-            state.isLoading = true;
-            renderCurrentView();
-
-            try {
-                // Parallel requests to Hostinger PHP API endpoints
-                const [eventsRes, statusRes, sourcesRes, scanRes] = await Promise.allSettled([
-                    fetch('/api/events.php', { headers: { 'Accept': 'application/json' } }),
-                    fetch('/api/status.php', { headers: { 'Accept': 'application/json' } }),
-                    fetch('/api/sources.php', { headers: { 'Accept': 'application/json' } }),
-                    fetch('/api/scan-status.php', { headers: { 'Accept': 'application/json' } })
-                ]);
-
-                let connectedAny = false;
-
-                // 1. Parse Events JSON
-                if (eventsRes.status === 'fulfilled' && eventsRes.value.ok) {
-                    const contentType = eventsRes.value.headers.get('content-type') || '';
-                    if (contentType.includes('application/json')) {
-                        const data = await eventsRes.value.json();
-                        state.events = Array.isArray(data.events) ? data.events : (Array.isArray(data) ? data : []);
-                        if (data.csrf_token) state.csrfToken = data.csrf_token;
-                        connectedAny = true;
-                    }
-                }
-
-                // 2. Parse Personal Event Statuses (Saved / Registered / Attended / Not Participating)
-                if (statusRes.status === 'fulfilled' && statusRes.value.ok) {
-                    const contentType = statusRes.value.headers.get('content-type') || '';
-                    if (contentType.includes('application/json')) {
-                        const sData = await statusRes.value.json();
-                        state.userStatus = sData.statuses || sData || {};
-                        connectedAny = true;
-                    }
-                }
-
-                // 3. Parse Sources Monitoring Metadata
-                if (sourcesRes.status === 'fulfilled' && sourcesRes.value.ok) {
-                    const contentType = sourcesRes.value.headers.get('content-type') || '';
-                    if (contentType.includes('application/json')) {
-                        const srcData = await sourcesRes.value.json();
-                        if (Array.isArray(srcData.sources) && srcData.sources.length > 0) {
-                            state.sources = mergeSourcesWithCatalog(srcData.sources);
-                        }
-                        connectedAny = true;
-                    }
-                }
-
-                // 4. Parse GitHub Actions Scan Status
-                if (scanRes.status === 'fulfilled' && scanRes.value.ok) {
-                    const contentType = scanRes.value.headers.get('content-type') || '';
-                    if (contentType.includes('application/json')) {
-                        const scanData = await scanRes.value.json();
-                        state.scanMeta = {
-                            ...state.scanMeta,
-                            ...scanData
-                        };
-                        connectedAny = true;
-                    }
-                }
-
-                state.apiConnected = connectedAny;
-                state.apiError = connectedAny ? null : 'PHP API bridge endpoints not detected on this host yet.';
-                generateRealNotificationsFromData();
-            } catch (err) {
-                state.apiConnected = false;
-                state.apiError = err.message || 'Unable to reach PHP API bridge.';
-            } finally {
-                state.isLoading = false;
-                updateConnectionIndicators();
-                renderSidebar();
-                renderNotifications();
-                renderCurrentView();
-            }
-        }
-
-        function mergeSourcesWithCatalog(backendSources) {
-            const map = new Map(backendSources.map(s => [s.id || s.name.toLowerCase(), s]));
-            return REGISTERED_SOURCES_CATALOG.map(cat => {
-                const live = map.get(cat.id) || map.get(cat.name.toLowerCase());
-                if (!live) {
-                    return {
-                        ...cat,
-                        enabled: false,
-                        connector_exists: false,
-                        status: 'not_configured',
-                        last_scanned: null,
-                        events_discovered: 0,
-                        last_result: 'No connector reported',
-                        error_details: null
-                    };
-                }
-                return {
-                    ...cat,
-                    ...live,
-                    // Strictly enforce: never show active/succeeded unless real connector exists & succeeded
-                    status: (live.connector_exists && live.last_result === 'success') ? 'active' : (live.error_details ? 'error' : 'inactive')
-                };
-            });
-        }
-
-        function updateConnectionIndicators() {
-            const dot = document.getElementById('api-status-dot');
-            const syncText = document.getElementById('sidebar-sync-text');
-            const headerScan = document.getElementById('header-last-scan');
-
-            if (state.apiConnected) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                syncText.textContent = `Connected to GitHub JSON Bridge (${state.events.length} events loaded)`;
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                syncText.textContent = 'Ready for Hostinger PHP Bridge (/api/events.php)';
-            }
-
-            headerScan.textContent = state.scanMeta.last_successful_scan
-                ? formatRelativeTime(state.scanMeta.last_successful_scan)
-                : 'No scans yet';
-        }
-
-        // Generate Notifications Strictly From Real Events & Scraper Health (Zero Fake Alerts)
-        function generateRealNotificationsFromData() {
-            const notes = [];
-            const now = Date.now();
-
-            // 1. Check scraping errors from real sources
-            state.sources.forEach(src => {
-                if (src.error_details) {
-                    notes.push({
-                        id: `err-${src.id}`,
-                        type: 'error',
-                        title: `Scraper Warning: ${src.name}`,
-                        message: src.error_details,
-                        time: src.last_scanned || new Date().toISOString(),
-                        read: false
-                    });
-                }
+        function render() {
+            // Update City Slider UI
+            document.querySelectorAll('.city-btn').forEach(btn => {
+                const active = btn.getAttribute('data-city') === state.city;
+                btn.className = `city-btn flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    active ? 'pill-active' : 'text-gray-600 hover:text-gray-900'
+                }`;
             });
 
-            // 2. Check real events for newly discovered (within 48h) or approaching deadlines (within 72h)
-            state.events.forEach(ev => {
-                const statusObj = getEventUserStatus(ev.id);
-                if (ev.discovered_at) {
-                    const discAgeHrs = (now - new Date(ev.discovered_at).getTime()) / 3600000;
-                    if (discAgeHrs >= 0 && discAgeHrs <= 48 && state.settings.notifyNewEvents) {
-                        notes.push({
-                            id: `new-${ev.id}`,
-                            type: 'new_event',
-                            title: 'New Opportunity Discovered',
-                            message: `${ev.title} by ${ev.organizer || ev.source}`,
-                            time: ev.discovered_at,
-                            read: false,
-                            eventId: ev.id
-                        });
-                    }
+            // Filter events by Mumbai / Pune
+            const cityEvents = state.events.filter(ev => {
+                const text = [ev.city, ev.location, ev.title, ev.description].filter(Boolean).join(' ').toLowerCase();
+                if (state.city === 'all') {
+                    return text.includes('mumbai') || text.includes('pune') || (!ev.city && !ev.location);
                 }
-                if (ev.registration_deadline && state.settings.notifyDeadlines) {
-                    const hrsLeft = (new Date(ev.registration_deadline).getTime() - now) / 3600000;
-                    if (hrsLeft > 0 && hrsLeft <= 72 && statusObj.status !== 'registered') {
-                        notes.push({
-                            id: `dl-${ev.id}`,
-                            type: 'deadline',
-                            title: 'Registration Deadline Approaching',
-                            message: `${ev.title} closes on ${formatDateDisplay(ev.registration_deadline)}`,
-                            time: ev.registration_deadline,
-                            read: false,
-                            eventId: ev.id
-                        });
-                    }
-                }
+                return text.includes(state.city.toLowerCase());
             });
 
-            state.notifications = notes;
-        }
+            // Update counts across both Desktop & Mobile Bottom Nav
+            const allCount = cityEvents.length;
+            const savedCount = cityEvents.filter(e => getStatus(e.id).saved).length;
+            const regCount = cityEvents.filter(e => getStatus(e.id).registered).length;
 
-        // =========================================================================
-        // PERSONAL EVENT STATUS TRACKING (Manual Registration Workflow)
-        // =========================================================================
-        function getEventUserStatus(eventId) {
-            return state.userStatus[eventId] || {
-                saved: false,
-                status: 'not_registered', // 'not_registered' | 'registered' | 'attended' | 'not_participating'
-                updated_at: null
-            };
-        }
+            document.querySelectorAll('.count-all').forEach(el => el.textContent = allCount);
+            document.querySelectorAll('.count-saved').forEach(el => el.textContent = savedCount);
+            document.querySelectorAll('.count-registered').forEach(el => el.textContent = regCount);
 
-        async function updateEventStatus(eventId, updates) {
-            const current = getEventUserStatus(eventId);
-            const nextState = {
-                ...current,
-                ...updates,
-                updated_at: new Date().toISOString()
-            };
-
-            // Optimistic UI update
-            state.userStatus[eventId] = nextState;
-            renderSidebar();
-            renderCurrentView();
-
-            try {
-                const res = await fetch('/api/update-status.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-Token': state.csrfToken || ''
-                    },
-                    body: JSON.stringify({
-                        event_id: eventId,
-                        ...nextState
-                    })
-                });
-
-                if (res.ok) {
-                    showToast('Synced with Private Repo', 'Event status saved to GitHub JSON.', 'success');
-                } else {
-                    showToast('Saved Locally (Bridge Offline)', 'Status updated in view. Connect /api/update-status.php to persist to GitHub.', 'info');
-                }
-            } catch (e) {
-                showToast('Saved Locally (Bridge Offline)', 'Status updated in view. Connect /api/update-status.php to persist to GitHub.', 'info');
-            }
-        }
-
-        function toggleSaveEvent(eventId) {
-            const current = getEventUserStatus(eventId);
-            updateEventStatus(eventId, { saved: !current.saved });
-        }
-
-        function setParticipationStatus(eventId, status) {
-            updateEventStatus(eventId, { status });
-        }
-
-        // Manual GitHub Actions Scan Trigger
-        async function triggerManualScan() {
-            if (state.scanMeta.is_scanning) return;
-            state.scanMeta.is_scanning = true;
-            const icon = document.getElementById('scan-btn-icon');
-            if (icon) icon.classList.add('animate-spin');
-
-            try {
-                const res = await fetch('/api/scan-now.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-Token': state.csrfToken || ''
-                    }
-                });
-
-                if (res.ok) {
-                    showToast('GitHub Actions Triggered', 'Python scraper workflow dispatched. New events will appear once committed.', 'success');
-                } else {
-                    showToast('Backend Bridge Required', 'Configure /api/scan-now.php on Hostinger to dispatch your GitHub Actions scraper.', 'info');
-                }
-            } catch (err) {
-                showToast('Backend Bridge Required', 'Configure /api/scan-now.php on Hostinger to dispatch your GitHub Actions scraper.', 'info');
-            } finally {
-                setTimeout(() => {
-                    state.scanMeta.is_scanning = false;
-                    if (icon) icon.classList.remove('animate-spin');
-                }, 900);
-            }
-        }
-
-        // =========================================================================
-        // NAVIGATION & LAYOUT CONTROLS
-        // =========================================================================
-        function navigateTo(viewId) {
-            state.activeView = viewId;
-            const navItem = NAVIGATION_ITEMS.find(i => i.id === viewId);
-            if (navItem && navItem.category) {
-                state.filters.category = navItem.category;
-            } else if (viewId === 'all-events' || viewId === 'overview') {
-                state.filters.category = 'all';
-            }
-
-            toggleMobileNav(false);
-            renderSidebar();
-            updateBottomNavActive();
-            renderCurrentView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleMobileNav(open) {
-            const sidebar = document.getElementById('sidebar');
-            const backdrop = document.getElementById('mobile-nav-backdrop');
-            if (open) {
-                backdrop.classList.remove('hidden');
-                requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
-                sidebar.classList.remove('-translate-x-full');
-            } else {
-                sidebar.classList.add('-translate-x-full');
-                backdrop.classList.add('opacity-0');
-                setTimeout(() => backdrop.classList.add('hidden'), 250);
-            }
-        }
-
-        function toggleNotificationDrawer(open) {
-            const drawer = document.getElementById('notif-drawer');
-            const backdrop = document.getElementById('notif-backdrop');
-            if (open) {
-                backdrop.classList.remove('hidden');
-                requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
-                drawer.classList.remove('translate-x-full');
-            } else {
-                drawer.classList.add('translate-x-full');
-                backdrop.classList.add('opacity-0');
-                setTimeout(() => backdrop.classList.add('hidden'), 250);
-            }
-        }
-
-        function toggleMobileFilters(open) {
-            const backdrop = document.getElementById('mobile-filter-backdrop');
-            const sheet = document.getElementById('mobile-filter-sheet');
-            if (open) {
-                backdrop.classList.remove('hidden');
-                requestAnimationFrame(() => sheet.classList.remove('translate-y-full'));
-            } else {
-                sheet.classList.add('translate-y-full');
-                setTimeout(() => backdrop.classList.add('hidden'), 280);
-            }
-        }
-
-        function updateBottomNavActive() {
-            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
-                const target = btn.getAttribute('data-bottom-nav');
-                if (target === state.activeView) {
-                    btn.classList.remove('text-brand-muted');
-                    btn.classList.add('text-brand-pink', 'bg-pink-50/80');
-                } else {
-                    btn.classList.add('text-brand-muted');
-                    btn.classList.remove('text-brand-pink', 'bg-pink-50/80');
-                }
+            // Update Desktop Tab UI
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === state.tab;
+                btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                    active ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'text-gray-600 hover:bg-gray-100'
+                }`;
             });
-        }
 
-        function renderSidebar() {
-            const navContainer = document.getElementById('sidebar-nav');
-            let currentGroup = '';
-            let html = '';
+            // Update Mobile Bottom App Nav UI
+            document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-mobile-tab') === state.tab;
+                btn.className = `mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95 ${
+                    active ? 'text-purple-600' : 'text-gray-500 hover:text-gray-800'
+                }`;
+            });
 
-            // Calculate dynamic counts strictly from real data
-            const savedCount = state.events.filter(e => getEventUserStatus(e.id).saved).length;
-            const registeredCount = state.events.filter(e => getEventUserStatus(e.id).status === 'registered').length;
-            const attendedCount = state.events.filter(e => getEventUserStatus(e.id).status === 'attended').length;
+            const grid = document.getElementById('cards-grid');
 
-            NAVIGATION_ITEMS.forEach(item => {
-                if (item.group !== currentGroup) {
-                    currentGroup = item.group;
-                    if (currentGroup !== 'Core') {
-                        html += `<div class="pt-4 pb-1.5 px-3 text-[10px] font-bold uppercase tracking-wider text-brand-muted/80">${escapeHtml(currentGroup)}</div>`;
-                    }
-                }
-
-                const isActive = state.activeView === item.id;
-                let badgeHtml = '';
-                if (item.id === 'saved' && savedCount > 0) {
-                    badgeHtml = `<span class="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-100 text-brand-deepPink">${savedCount}</span>`;
-                } else if (item.id === 'registered' && registeredCount > 0) {
-                    badgeHtml = `<span class="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-brand-deepPurple">${registeredCount}</span>`;
-                } else if (item.id === 'attended' && attendedCount > 0) {
-                    badgeHtml = `<span class="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">${attendedCount}</span>`;
-                } else if (item.id === 'all-events' && state.events.length > 0) {
-                    badgeHtml = `<span class="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${state.events.length}</span>`;
-                }
-
-                html += `
-                    <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-all duration-150 ${isActive ? 'nav-item-active shadow-xs' : 'text-brand-muted hover:text-brand-text hover:bg-brand-softBg'}">
-                        <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
-                        <span class="truncate">${escapeHtml(item.label)}</span>
-                        ${badgeHtml}
-                    </button>
+            if (state.loading) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center text-sm text-gray-500">
+                        Loading Mumbai & Pune events...
+                    </div>
                 `;
-            });
-
-            navContainer.innerHTML = html;
-            lucide.createIcons();
-        }
-
-        // =========================================================================
-        // FILTERING & SORTING ENGINE (Real Data Only)
-        // =========================================================================
-        function handleGlobalSearch(value) {
-            state.filters.search = value;
-            const desktopInput = document.getElementById('global-search-input');
-            const mobileInput = document.getElementById('mobile-search-input');
-            const clearBtn = document.getElementById('clear-global-search');
-
-            if (desktopInput && desktopInput.value !== value) desktopInput.value = value;
-            if (mobileInput && mobileInput.value !== value) mobileInput.value = value;
-            if (clearBtn) clearBtn.classList.toggle('hidden', !value);
-
-            // If user searches from overview or settings, smoothly switch to All Events view
-            if (value.trim() !== '' && ['overview', 'settings', 'sources'].includes(state.activeView)) {
-                state.activeView = 'all-events';
-                renderSidebar();
+                return;
             }
-            renderCurrentView();
-        }
 
-        function clearGlobalSearch() {
-            handleGlobalSearch('');
-        }
-
-        function updateFilter(key, value) {
-            state.filters[key] = value;
-            renderCurrentView();
-        }
-
-        function resetFilters() {
-            const keepCategory = NAVIGATION_ITEMS.find(i => i.id === state.activeView)?.category || 'all';
-            state.filters = {
-                search: '',
-                category: keepCategory,
-                mode: 'all',
-                pricing: 'all',
-                regState: 'all',
-                timeframe: 'all',
-                location: '',
-                organizer: 'all',
-                source: 'all',
-                sortBy: 'newest'
-            };
-            const desktopInput = document.getElementById('global-search-input');
-            const mobileInput = document.getElementById('mobile-search-input');
-            if (desktopInput) desktopInput.value = '';
-            if (mobileInput) mobileInput.value = '';
-            renderCurrentView();
-        }
-
-        function getFilteredEvents(baseList = state.events) {
-            const f = state.filters;
-            const now = new Date();
-            const q = f.search.trim().toLowerCase();
-            const locQ = f.location.trim().toLowerCase();
-
-            let result = baseList.filter(ev => {
-                // Search query across title, organizer, company, category, source, location
-                if (q) {
-                    const haystack = [
-                        ev.title,
-                        ev.organizer,
-                        ev.company,
-                        ev.category,
-                        ev.source,
-                        ev.location,
-                        ev.description
-                    ].filter(Boolean).join(' ').toLowerCase();
-                    if (!haystack.includes(q)) return false;
+            // Apply Tab & Search filter
+            const visibleEvents = cityEvents.filter(ev => {
+                const st = getStatus(ev.id);
+                if (state.tab === 'saved' && !st.saved) return false;
+                if (state.tab === 'registered' && !st.registered) return false;
+                if (state.search) {
+                    const hay = [ev.title, ev.organizer, ev.category, ev.location, ev.description].filter(Boolean).join(' ').toLowerCase();
+                    if (!hay.includes(state.search)) return false;
                 }
-
-                if (f.category !== 'all' && (ev.category || '').toLowerCase() !== f.category.toLowerCase()) {
-                    return false;
-                }
-
-                if (f.mode !== 'all' && (ev.mode || '').toLowerCase() !== f.mode.toLowerCase()) {
-                    return false;
-                }
-
-                if (f.pricing !== 'all') {
-                    const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase() === 'free';
-                    if (f.pricing === 'free' && !isFree) return false;
-                    if (f.pricing === 'paid' && isFree) return false;
-                }
-
-                if (f.regState !== 'all') {
-                    const deadline = ev.registration_deadline ? new Date(ev.registration_deadline) : null;
-                    const isClosed = ev.registration_closed === true || (deadline && deadline < now);
-                    if (f.regState === 'open' && isClosed) return false;
-                    if (f.regState === 'closed' && !isClosed) return false;
-                }
-
-                if (f.timeframe === 'upcoming') {
-                    const start = ev.start_date ? new Date(ev.start_date) : null;
-                    if (start && start < now) return false;
-                } else if (f.timeframe === 'deadline_soon') {
-                    const dl = ev.registration_deadline ? new Date(ev.registration_deadline) : null;
-                    if (!dl) return false;
-                    const days = (dl - now) / 86400000;
-                    if (days < 0 || days > 7) return false;
-                }
-
-                if (locQ && !(ev.location || '').toLowerCase().includes(locQ)) {
-                    return false;
-                }
-
-                if (f.organizer !== 'all' && (ev.organizer || '') !== f.organizer) {
-                    return false;
-                }
-
-                if (f.source !== 'all' && (ev.source || '') !== f.source) {
-                    return false;
-                }
-
                 return true;
             });
 
-            // Sorting
-            result.sort((a, b) => {
-                if (f.sortBy === 'newest') {
-                    return new Date(b.discovered_at || 0) - new Date(a.discovered_at || 0);
-                }
-                if (f.sortBy === 'upcoming') {
-                    return new Date(a.start_date || '9999-12-31') - new Date(b.start_date || '9999-12-31');
-                }
-                if (f.sortBy === 'deadline') {
-                    return new Date(a.registration_deadline || '9999-12-31') - new Date(b.registration_deadline || '9999-12-31');
-                }
-                if (f.sortBy === 'alpha') {
-                    return (a.title || '').localeCompare(b.title || '');
-                }
-                return 0;
-            });
-
-            return result;
-        }
-
-        // =========================================================================
-        // VIEW ROUTER
-        // =========================================================================
-        function renderCurrentView() {
-            const main = document.getElementById('main-content');
-            if (state.isLoading) {
-                main.innerHTML = renderLoadingSkeletons();
+            if (visibleEvents.length === 0) {
+                const cityLabel = state.city === 'all' ? 'Mumbai & Pune' : state.city;
+                grid.innerHTML = `
+                    <div class="col-span-full card-clean rounded-2xl p-8 sm:p-10 text-center max-w-lg mx-auto my-6">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-search" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-gray-900">No events found for ${escapeHtml(cityLabel)}</h3>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 leading-relaxed">
+                            Once your Python scraper adds real Mumbai & Pune events to <code class="text-purple-700 font-semibold">data/events.json</code>, they will appear here automatically.
+                        </p>
+                    </div>
+                `;
                 lucide.createIcons();
                 return;
             }
 
-            const view = state.activeView;
-            if (view === 'overview') {
-                main.innerHTML = renderOverviewView();
-            } else if (view === 'saved') {
-                main.innerHTML = renderSavedEventsView();
-            } else if (view === 'registered') {
-                main.innerHTML = renderRegisteredEventsView();
-            } else if (view === 'attended') {
-                main.innerHTML = renderAttendedEventsView();
-            } else if (view === 'calendar') {
-                main.innerHTML = renderCalendarView();
-            } else if (view === 'sources') {
-                main.innerHTML = renderSourcesView();
-            } else if (view === 'settings') {
-                main.innerHTML = renderSettingsView();
-            } else {
-                // 'all-events' or any category view
-                const navObj = NAVIGATION_ITEMS.find(i => i.id === view);
-                main.innerHTML = renderEventsExplorerView(navObj ? navObj.label : 'All Events', Boolean(navObj?.category));
-            }
+            grid.innerHTML = visibleEvents.map(ev => {
+                const st = getStatus(ev.id);
+                const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase() === 'free';
+                const priceText = ev.pricing ? ev.pricing : (ev.is_free === false ? 'Paid' : (ev.is_free === true ? 'Free' : 'Check Link'));
 
-            lucide.createIcons();
-        }
-
-        function renderLoadingSkeletons() {
-            return `
-                <div class="space-y-6 animate-pulse">
-                    <div class="h-24 bg-white rounded-3xl border border-brand-border"></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                        <div class="h-28 bg-white rounded-2xl border border-brand-border"></div>
-                        <div class="h-28 bg-white rounded-2xl border border-brand-border"></div>
-                        <div class="h-28 bg-white rounded-2xl border border-brand-border"></div>
-                        <div class="h-28 bg-white rounded-2xl border border-brand-border"></div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                        <div class="h-64 bg-white rounded-3xl border border-brand-border"></div>
-                        <div class="h-64 bg-white rounded-3xl border border-brand-border"></div>
-                        <div class="h-64 bg-white rounded-3xl border border-brand-border"></div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 4. DASHBOARD OVERVIEW VIEW
-        // =========================================================================
-        function renderOverviewView() {
-            const now = new Date();
-
-            // Dynamic Statistics strictly computed from real loaded data (Never hardcoded)
-            const activeEvents = state.events.filter(ev => {
-                const end = ev.end_date ? new Date(ev.end_date) : (ev.start_date ? new Date(ev.start_date) : null);
-                return !end || end >= now;
-            });
-
-            const newlyDiscovered = state.events.filter(ev => {
-                if (!ev.discovered_at) return false;
-                const hrs = (now - new Date(ev.discovered_at)) / 3600000;
-                return hrs >= 0 && hrs <= 72;
-            });
-
-            const registeredEvents = state.events.filter(ev => getEventUserStatus(ev.id).status === 'registered');
-            const savedEvents = state.events.filter(ev => getEventUserStatus(ev.id).saved);
-
-            // Recently discovered sorted by discovered_at descending
-            const recentSorted = [...state.events]
-                .sort((a, b) => new Date(b.discovered_at || 0) - new Date(a.discovered_at || 0))
-                .slice(0, 6);
-
-            // Upcoming events sorted by start_date ascending
-            const upcomingSorted = [...activeEvents]
-                .sort((a, b) => new Date(a.start_date || '9999-12-31') - new Date(b.start_date || '9999-12-31'))
-                .slice(0, 6);
-
-            return `
-                <div class="space-y-8">
-                    <!-- Hero Greeting Banner -->
-                    <section class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-soft relative overflow-hidden">
-                        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-pink-100/60 blur-3xl pointer-events-none"></div>
-                        <div class="absolute right-24 -bottom-20 w-64 h-64 rounded-full bg-purple-100/60 blur-3xl pointer-events-none"></div>
-
-                        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                            <div>
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-softBg border border-brand-border text-xs font-semibold text-brand-deepPurple mb-3">
-                                    <span class="w-2 h-2 rounded-full bg-brand-pink"></span>
-                                    Crea Events — Discover Opportunities. Never Miss an Event.
-                                </div>
-                                <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-text tracking-tight">
-                                    Discover What's Next.
-                                </h1>
-                                <p class="text-sm sm:text-base text-brand-muted mt-1.5 max-w-2xl">
-                                    Your personal hub for hackathons, events and opportunities.
-                                </p>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3">
-                                <div class="px-4 py-2.5 rounded-2xl bg-brand-softBg border border-brand-border text-xs">
-                                    <span class="text-brand-muted block">Last Successful Scan</span>
-                                    <span class="font-bold text-brand-text text-sm">
-                                        ${state.scanMeta.last_successful_scan ? formatDateDisplay(state.scanMeta.last_successful_scan) : 'No scan recorded yet'}
+                return `
+                    <article class="card-clean rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <!-- Category, Fee & Save -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                                        ${escapeHtml(ev.category || 'Event')}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                                        ${escapeHtml(priceText)}
                                     </span>
                                 </div>
-                                <button onclick="navigateTo('all-events')" class="px-4 py-3 rounded-2xl bg-white border border-brand-border text-sm font-semibold text-brand-text hover:border-brand-pink hover:text-brand-pink transition">
-                                    Browse Catalog
+
+                                <button onclick="toggleSaved('${escapeHtml(ev.id)}')" title="Save Event" class="p-2 rounded-xl border transition ${st.saved ? 'bg-purple-50 border-purple-300 text-purple-600' : 'bg-white border-gray-200 text-gray-400 hover:text-purple-600'}">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${st.saved ? 'fill-current' : ''}"></i>
                                 </button>
                             </div>
-                        </div>
 
-                        ${!state.apiConnected ? `
-                            <div class="relative mt-6 p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div class="flex items-start gap-3">
-                                    <i data-lucide="info" class="w-5 h-5 text-brand-deepPink shrink-0 mt-0.5"></i>
-                                    <div>
-                                        <p class="text-xs sm:text-sm font-bold text-brand-text">Private GitHub JSON Bridge Ready for Connection</p>
-                                        <p class="text-xs text-brand-muted mt-0.5">No fabricated sample events are displayed. Deploy the Hostinger <code class="px-1.5 py-0.5 bg-white rounded text-brand-deepPurple font-mono">/api/*.php</code> bridge to load your scraped JSON feed.</p>
-                                    </div>
-                                </div>
-                                <button onclick="openArchitectureModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-white border border-brand-border text-xs font-semibold text-brand-deepPurple hover:shadow-xs transition">
-                                    View PHP Bridge Setup
-                                </button>
-                            </div>
-                        ` : ''}
-                    </section>
+                            <!-- Title & Organizer -->
+                            <h2 class="font-display font-bold text-base sm:text-lg text-gray-900 leading-snug">
+                                ${escapeHtml(ev.title)}
+                            </h2>
+                            <p class="text-xs font-medium text-gray-500 mt-1">
+                                ${escapeHtml(ev.organizer || 'Organizer')} ${ev.source ? `• <span class="text-purple-600">${escapeHtml(ev.source)}</span>` : ''}
+                            </p>
 
-                    <!-- Four Dynamic Statistics Cards (Zero Hardcoded Numbers) -->
-                    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
-                        ${renderStatCard({
-                            label: 'Active Events',
-                            value: activeEvents.length,
-                            desc: activeEvents.length === 0 ? 'Awaiting discovery feed' : 'Open & upcoming opportunities',
-                            icon: 'sparkles',
-                            accent: 'bg-pink-50 text-brand-pink border-pink-100',
-                            onClick: "navigateTo('all-events')"
-                        })}
-                        ${renderStatCard({
-                            label: 'Newly Discovered',
-                            value: newlyDiscovered.length,
-                            desc: newlyDiscovered.length === 0 ? 'Discovered in last 72h' : 'Freshly scraped opportunities',
-                            icon: 'radar',
-                            accent: 'bg-purple-50 text-brand-purple border-purple-100',
-                            onClick: "navigateTo('all-events')"
-                        })}
-                        ${renderStatCard({
-                            label: 'Registered',
-                            value: registeredEvents.length,
-                            desc: registeredEvents.length === 0 ? 'None marked registered yet' : 'Tracked in personal history',
-                            icon: 'check-circle-2',
-                            accent: 'bg-fuchsia-50 text-fuchsia-600 border-fuchsia-100',
-                            onClick: "navigateTo('registered')"
-                        })}
-                        ${renderStatCard({
-                            label: 'Saved Events',
-                            value: savedEvents.length,
-                            desc: savedEvents.length === 0 ? 'Bookmark events to review' : 'Shortlisted for registration',
-                            icon: 'bookmark',
-                            accent: 'bg-violet-50 text-violet-600 border-violet-100',
-                            onClick: "navigateTo('saved')"
-                        })}
-                    </section>
-
-                    <!-- Newly Discovered Events Section -->
-                    <section class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h2 class="font-display font-bold text-xl text-brand-text">Newly Discovered Events</h2>
-                                <p class="text-xs sm:text-sm text-brand-muted">Sorted by most recently discovered by your scraper</p>
-                            </div>
-                            ${recentSorted.length > 0 ? `
-                                <button onclick="navigateTo('all-events')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-pink hover:text-brand-deepPink">
-                                    View All <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                </button>
-                            ` : ''}
-                        </div>
-
-                        ${recentSorted.length === 0 ? renderEmptyState({
-                            icon: 'compass',
-                            title: 'No real events discovered yet.',
-                            subtitle: 'Your next opportunity could appear after the next discovery scan.',
-                            actionLabel: 'Check Sources & Monitoring',
-                            actionFn: "navigateTo('sources')"
-                        }) : `
-                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                                ${recentSorted.map(ev => renderEventCard(ev)).join('')}
-                            </div>
-                        `}
-                    </section>
-
-                    <!-- Upcoming Events Section -->
-                    <section class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h2 class="font-display font-bold text-xl text-brand-text">Upcoming Schedule</h2>
-                                <p class="text-xs sm:text-sm text-brand-muted">Chronological order by event start date</p>
-                            </div>
-                            ${upcomingSorted.length > 0 ? `
-                                <button onclick="navigateTo('calendar')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-purple hover:text-brand-deepPurple">
-                                    Open Calendar <i data-lucide="calendar" class="w-4 h-4"></i>
-                                </button>
-                            ` : ''}
-                        </div>
-
-                        ${upcomingSorted.length === 0 ? renderEmptyState({
-                            icon: 'calendar-clock',
-                            title: 'No upcoming events scheduled.',
-                            subtitle: 'Once events are scraped into your private JSON store, upcoming dates will appear here automatically.',
-                            actionLabel: 'Trigger Manual Scan',
-                            actionFn: 'triggerManualScan()'
-                        }) : `
-                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                                ${upcomingSorted.map(ev => renderEventCard(ev)).join('')}
-                            </div>
-                        `}
-                    </section>
-                </div>
-            `;
-        }
-
-        function renderStatCard({ label, value, desc, icon, accent, onClick }) {
-            return `
-                <div onclick="${onClick}" class="bg-white rounded-2xl border border-brand-border p-5 shadow-card hover:border-pink-300 transition cursor-pointer group">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-muted">${escapeHtml(label)}</span>
-                        <div class="w-9 h-9 rounded-xl border ${accent} flex items-center justify-center group-hover:scale-105 transition">
-                            <i data-lucide="${icon}" class="w-4 h-4"></i>
-                        </div>
-                    </div>
-                    <div class="font-display font-extrabold text-3xl text-brand-text">${value}</div>
-                    <p class="text-xs text-brand-muted mt-1.5">${escapeHtml(desc)}</p>
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 5. PREMIUM EVENT CARD COMPONENT
-        // =========================================================================
-        function renderEventCard(ev) {
-            const userSt = getEventUserStatus(ev.id);
-            const catStyle = CATEGORY_COLORS[ev.category] || { bg: 'bg-pink-50', text: 'text-brand-deepPink', dot: 'bg-brand-pink', border: 'border-pink-200' };
-
-            const isNew = ev.discovered_at && ((Date.now() - new Date(ev.discovered_at).getTime()) / 3600000) <= 48;
-            const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase() === 'free';
-            const pricingLabel = ev.pricing ? ev.pricing : (ev.is_free === false ? 'Paid' : (ev.is_free === true ? 'Free' : 'Check Details'));
-
-            // Status Badge Styling
-            const statusBadges = {
-                'not_registered': { label: 'Not Registered', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
-                'registered': { label: 'Registered', cls: 'bg-purple-100 text-brand-deepPurple border-purple-200' },
-                'attended': { label: 'Attended', cls: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
-                'not_participating': { label: 'Not Participating', cls: 'bg-rose-50 text-rose-600 border-rose-200' }
-            };
-            const currentBadge = statusBadges[userSt.status] || statusBadges['not_registered'];
-
-            return `
-                <article class="bg-white rounded-3xl border border-brand-border p-5 shadow-card hover:shadow-soft hover:border-pink-200 transition flex flex-col justify-between">
-                    <div>
-                        <!-- Top Badges Row -->
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${isNew ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold brand-gradient text-white">NEW</span>` : ''}
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${catStyle.bg} ${catStyle.text} ${catStyle.border}">
-                                    ${escapeHtml(ev.category || 'Uncategorized')}
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
-                                    ${escapeHtml(pricingLabel)}
-                                </span>
-                            </div>
-
-                            <!-- Bookmark / Save Button -->
-                            <button onclick="toggleSaveEvent('${escapeHtml(ev.id)}')" title="${userSt.saved ? 'Remove from Saved' : 'Save Event'}" class="p-2 rounded-xl border transition shrink-0 ${userSt.saved ? 'bg-pink-50 border-pink-200 text-brand-pink' : 'bg-white border-brand-border text-brand-muted hover:text-brand-pink hover:bg-pink-50/50'}">
-                                <i data-lucide="bookmark" class="w-4 h-4 ${userSt.saved ? 'fill-current' : ''}"></i>
-                            </button>
-                        </div>
-
-                        <!-- Header with Genuine Event Logo if Available -->
-                        <div class="flex items-start gap-3 mb-3">
-                            ${ev.logo_url ? `
-                                <img src="${escapeHtml(ev.logo_url)}" alt="${escapeHtml(ev.organizer || ev.title)}" loading="lazy" onerror="this.style.display='none'" class="w-11 h-11 rounded-2xl object-cover border border-brand-border shrink-0 bg-brand-softBg">
-                            ` : ''}
-                            <div class="min-w-0 flex-1">
-                                <h3 class="font-display font-bold text-base sm:text-lg text-brand-text leading-snug line-clamp-2">
-                                    ${escapeHtml(ev.title)}
-                                </h3>
-                                <p class="text-xs font-medium text-brand-muted mt-0.5 truncate">
-                                    ${escapeHtml(ev.organizer || 'Organizer not listed')}
-                                    ${ev.source ? ` • <span class="text-brand-deepPurple font-semibold">${escapeHtml(ev.source)}</span>` : ''}
+                            <!-- Short Info -->
+                            ${ev.description ? `
+                                <p class="text-xs text-gray-600 mt-2.5 leading-relaxed line-clamp-3">
+                                    ${escapeHtml(ev.description)}
                                 </p>
-                            </div>
-                        </div>
-
-                        <!-- Short Description -->
-                        ${ev.description ? `
-                            <p class="text-xs text-brand-muted leading-relaxed line-clamp-2 mb-4">
-                                ${escapeHtml(ev.description)}
-                            </p>
-                        ` : ''}
-
-                        <!-- Key Metadata Grid -->
-                        <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-brand-softBg/80 border border-brand-border/80 text-xs mb-4">
-                            <div>
-                                <span class="text-[11px] text-brand-muted block">Event Date</span>
-                                <span class="font-semibold text-brand-text">${formatDateDisplay(ev.start_date)}</span>
-                            </div>
-                            <div>
-                                <span class="text-[11px] text-brand-muted block">Reg. Deadline</span>
-                                <span class="font-semibold text-brand-deepPink">${formatDateDisplay(ev.registration_deadline)}</span>
-                            </div>
-                            <div>
-                                <span class="text-[11px] text-brand-muted block">Format & Location</span>
-                                <span class="font-medium text-brand-text truncate block">${escapeHtml(ev.mode || 'N/A')} • ${escapeHtml(ev.location || 'TBA')}</span>
-                            </div>
-                            <div>
-                                <span class="text-[11px] text-brand-muted block">Eligibility</span>
-                                <span class="font-medium text-brand-text truncate block">${escapeHtml(ev.eligibility || 'Open / Check Link')}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Footer & Manual Registration Controls -->
-                    <div class="pt-3 border-t border-brand-border space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${currentBadge.cls}">
-                                ${currentBadge.label}
-                            </span>
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="openEventModal('${escapeHtml(ev.id)}')" class="px-3 py-1.5 rounded-xl bg-brand-softBg hover:bg-pink-100/70 text-xs font-semibold text-brand-text transition">
-                                    View Event
-                                </button>
-                                ${ev.official_url ? `
-                                    <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl brand-gradient text-white text-xs font-semibold shadow-xs hover:opacity-95 transition">
-                                        Register <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
-                                ` : ''}
-                            </div>
-                        </div>
-
-                        <!-- Quick Status Toggles (Manual Registration Tracking) -->
-                        <div class="flex items-center justify-between gap-1 text-[11px]">
-                            <button onclick="setParticipationStatus('${escapeHtml(ev.id)}', 'registered')" class="flex-1 py-1.5 px-2 rounded-lg font-medium border transition ${userSt.status === 'registered' ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-brand-muted border-brand-border hover:border-purple-300 hover:text-brand-deepPurple'}">
-                                Mark Registered
-                            </button>
-                            <button onclick="setParticipationStatus('${escapeHtml(ev.id)}', 'attended')" class="flex-1 py-1.5 px-2 rounded-lg font-medium border transition ${userSt.status === 'attended' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-brand-muted border-brand-border hover:border-emerald-300 hover:text-emerald-700'}">
-                                Attended
-                            </button>
-                            <button onclick="setParticipationStatus('${escapeHtml(ev.id)}', 'not_participating')" title="Not Participating" class="py-1.5 px-2.5 rounded-lg font-medium border transition ${userSt.status === 'not_participating' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-brand-muted border-brand-border hover:border-rose-300 hover:text-rose-600'}">
-                                Skip
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
-
-        // =========================================================================
-        // 6. ALL EVENTS & CATEGORY EXPLORER WITH ADVANCED FILTERS
-        // =========================================================================
-        function renderEventsExplorerView(pageTitle, isCategoryLocked = false) {
-            const filtered = getFilteredEvents(state.events);
-            const uniqueSources = [...new Set(state.events.map(e => e.source).filter(Boolean))];
-            const uniqueOrganizers = [...new Set(state.events.map(e => e.organizer).filter(Boolean))];
-
-            const filterFormHtml = `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-3">
-                    ${!isCategoryLocked ? `
-                        <div>
-                            <label class="block text-[11px] font-semibold text-brand-muted mb-1">Category</label>
-                            <select onchange="updateFilter('category', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                                <option value="all" ${state.filters.category === 'all' ? 'selected' : ''}>All Categories</option>
-                                ${Object.keys(CATEGORY_COLORS).map(c => `<option value="${c}" ${state.filters.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-                            </select>
-                        </div>
-                    ` : ''}
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Format</label>
-                        <select onchange="updateFilter('mode', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="all" ${state.filters.mode === 'all' ? 'selected' : ''}>Online / Offline / Hybrid</option>
-                            <option value="online" ${state.filters.mode === 'online' ? 'selected' : ''}>Online</option>
-                            <option value="offline" ${state.filters.mode === 'offline' ? 'selected' : ''}>Offline / In-Person</option>
-                            <option value="hybrid" ${state.filters.mode === 'hybrid' ? 'selected' : ''}>Hybrid</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Entry Fee</label>
-                        <select onchange="updateFilter('pricing', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="all" ${state.filters.pricing === 'all' ? 'selected' : ''}>Free & Paid</option>
-                            <option value="free" ${state.filters.pricing === 'free' ? 'selected' : ''}>Free Only</option>
-                            <option value="paid" ${state.filters.pricing === 'paid' ? 'selected' : ''}>Paid Only</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Registration</label>
-                        <select onchange="updateFilter('regState', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="all" ${state.filters.regState === 'all' ? 'selected' : ''}>Open & Closed</option>
-                            <option value="open" ${state.filters.regState === 'open' ? 'selected' : ''}>Registration Open</option>
-                            <option value="closed" ${state.filters.regState === 'closed' ? 'selected' : ''}>Registration Closed</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Timeline</label>
-                        <select onchange="updateFilter('timeframe', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="all" ${state.filters.timeframe === 'all' ? 'selected' : ''}>All Dates</option>
-                            <option value="upcoming" ${state.filters.timeframe === 'upcoming' ? 'selected' : ''}>Upcoming Events</option>
-                            <option value="deadline_soon" ${state.filters.timeframe === 'deadline_soon' ? 'selected' : ''}>Deadline Within 7 Days</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Source Website</label>
-                        <select onchange="updateFilter('source', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="all">All Sources</option>
-                            ${uniqueSources.map(s => `<option value="${escapeHtml(s)}" ${state.filters.source === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Country / City</label>
-                        <input type="text" value="${escapeHtml(state.filters.location)}" oninput="updateFilter('location', this.value)" placeholder="e.g. India, Remote, Mumbai" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs text-brand-text focus:outline-none focus:border-brand-pink">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Organizer</label>
-                        <select onchange="updateFilter('organizer', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="all">All Organizers</option>
-                            ${uniqueOrganizers.map(o => `<option value="${escapeHtml(o)}" ${state.filters.organizer === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-brand-muted mb-1">Sort By</label>
-                        <select onchange="updateFilter('sortBy', this.value)" class="w-full px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-medium text-brand-text focus:outline-none focus:border-brand-pink">
-                            <option value="newest" ${state.filters.sortBy === 'newest' ? 'selected' : ''}>Newest Discovered</option>
-                            <option value="upcoming" ${state.filters.sortBy === 'upcoming' ? 'selected' : ''}>Upcoming First</option>
-                            <option value="deadline" ${state.filters.sortBy === 'deadline' ? 'selected' : ''}>Registration Deadline</option>
-                            <option value="alpha" ${state.filters.sortBy === 'alpha' ? 'selected' : ''}>Alphabetical (A–Z)</option>
-                        </select>
-                    </div>
-                </div>
-            `;
-
-            // Populate mobile filter bottom sheet
-            setTimeout(() => {
-                const mobileSheet = document.getElementById('mobile-filter-controls');
-                if (mobileSheet) mobileSheet.innerHTML = filterFormHtml;
-            }, 0);
-
-            // Active Filter Chips
-            const activeChips = [];
-            if (state.filters.search) activeChips.push({ key: 'search', label: `Search: "${state.filters.search}"` });
-            if (!isCategoryLocked && state.filters.category !== 'all') activeChips.push({ key: 'category', label: state.filters.category });
-            if (state.filters.mode !== 'all') activeChips.push({ key: 'mode', label: `Format: ${state.filters.mode}` });
-            if (state.filters.pricing !== 'all') activeChips.push({ key: 'pricing', label: `Fee: ${state.filters.pricing}` });
-            if (state.filters.regState !== 'all') activeChips.push({ key: 'regState', label: `Reg: ${state.filters.regState}` });
-            if (state.filters.timeframe !== 'all') activeChips.push({ key: 'timeframe', label: `Time: ${state.filters.timeframe}` });
-            if (state.filters.location) activeChips.push({ key: 'location', label: `Location: ${state.filters.location}` });
-            if (state.filters.organizer !== 'all') activeChips.push({ key: 'organizer', label: `Org: ${state.filters.organizer}` });
-            if (state.filters.source !== 'all') activeChips.push({ key: 'source', label: `Source: ${state.filters.source}` });
-
-            return `
-                <div class="space-y-6">
-                    <!-- Header -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-text">${escapeHtml(pageTitle)}</h1>
-                            <p class="text-xs sm:text-sm text-brand-muted mt-1">
-                                Showing <strong class="text-brand-text">${filtered.length}</strong> ${filtered.length === 1 ? 'opportunity' : 'opportunities'} from your verified discovery feed
-                            </p>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <button onclick="toggleMobileFilters(true)" class="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-brand-border text-xs font-semibold text-brand-text shadow-xs">
-                                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-pink"></i>
-                                Filters ${activeChips.length > 0 ? `(${activeChips.length})` : ''}
-                            </button>
-                            ${activeChips.length > 0 ? `
-                                <button onclick="resetFilters()" class="px-3.5 py-2.5 rounded-xl bg-pink-50 text-brand-deepPink text-xs font-semibold hover:bg-pink-100 transition">
-                                    Clear All Filters
-                                </button>
                             ` : ''}
+
+                            <!-- Key Details Box -->
+                            <div class="mt-4 p-3 rounded-xl bg-gray-50 border border-gray-200/80 space-y-1.5 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-500">Location:</span>
+                                    <span class="font-semibold text-gray-900 text-right">${escapeHtml(ev.location || ev.city || 'Mumbai / Pune')}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-500">Event Date:</span>
+                                    <span class="font-semibold text-gray-900">${formatDate(ev.start_date)}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-500">Last Date:</span>
+                                    <span class="font-semibold text-purple-700">${formatDate(ev.registration_deadline)}</span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Desktop Filter Panel -->
-                    <div class="hidden lg:block bg-white rounded-3xl border border-brand-border p-5 shadow-card">
-                        ${filterFormHtml}
-                    </div>
+                        <!-- Bottom Actions: Mark Registered + Direct Registration Link -->
+                        <div class="mt-4 pt-3.5 border-t border-gray-100 flex items-center gap-2">
+                            <button onclick="toggleRegistered('${escapeHtml(ev.id)}')" class="px-3 py-2.5 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                                st.registered
+                                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                                    : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                            }">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                ${st.registered ? 'Registered' : 'Mark Registered'}
+                            </button>
 
-                    <!-- Active Filter Chips -->
-                    ${activeChips.length > 0 ? `
-                        <div class="flex flex-wrap items-center gap-2">
-                            ${activeChips.map(chip => `
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-xs font-semibold text-brand-deepPurple">
-                                    ${escapeHtml(chip.label)}
-                                    <button onclick="updateFilter('${chip.key}', '${chip.key === 'search' || chip.key === 'location' ? '' : 'all'}')" class="hover:text-brand-pink">
-                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                                    </button>
+                            ${ev.official_url ? `
+                                <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5 shadow-xs transition">
+                                    Register Link <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            ` : `
+                                <span class="flex-1 py-2.5 px-4 rounded-xl bg-gray-100 text-gray-400 text-xs font-semibold text-center">
+                                    No Link
                                 </span>
-                            `).join('')}
+                            `}
                         </div>
-                    ` : ''}
-
-                    <!-- Results Grid or Honest Empty State -->
-                    ${filtered.length === 0 ? renderEmptyState({
-                        icon: 'search-x',
-                        title: state.events.length === 0 ? 'No real events discovered yet.' : 'No matching events found.',
-                        subtitle: state.events.length === 0
-                            ? 'Your next opportunity could appear after the next discovery scan.'
-                            : 'Try adjusting or clearing your active search and filter criteria.',
-                        actionLabel: state.events.length === 0 ? 'Go to Sources & Monitoring' : 'Clear All Filters',
-                        actionFn: state.events.length === 0 ? "navigateTo('sources')" : 'resetFilters()'
-                    }) : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                            ${filtered.map(ev => renderEventCard(ev)).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 7. INTERACTIVE CALENDAR PAGE (Monthly & Weekly Views)
-        // =========================================================================
-        function renderCalendarView() {
-            const cal = state.calendar;
-            const current = new Date(cal.currentDate);
-            const year = current.getFullYear();
-            const month = current.getMonth();
-
-            // Filter calendar events
-            const calEvents = state.events.filter(ev => {
-                if (!ev.start_date) return false;
-                if (cal.filterCategory !== 'all' && ev.category !== cal.filterCategory) return false;
-                const st = getEventUserStatus(ev.id);
-                if (cal.filterPersonal === 'saved' && !st.saved) return false;
-                if (cal.filterPersonal === 'registered' && st.status !== 'registered') return false;
-                return true;
-            });
-
-            const monthTitle = current.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-            return `
-                <div class="space-y-6">
-                    <!-- Calendar Header Controls -->
-                    <div class="bg-white rounded-3xl border border-brand-border p-5 sm:p-6 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <div>
-                            <h1 class="font-display font-extrabold text-2xl text-brand-text">${escapeHtml(monthTitle)}</h1>
-                            <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Track discovered deadlines, hackathons & registered milestones</p>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <!-- View Switcher -->
-                            <div class="inline-flex rounded-xl bg-brand-softBg p-1 border border-brand-border">
-                                <button onclick="setCalendarViewMode('month')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${cal.viewMode === 'month' ? 'bg-white text-brand-deepPurple shadow-xs' : 'text-brand-muted'}">Month</button>
-                                <button onclick="setCalendarViewMode('week')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${cal.viewMode === 'week' ? 'bg-white text-brand-deepPurple shadow-xs' : 'text-brand-muted'}">Week</button>
-                            </div>
-
-                            <!-- Personal Status Filter -->
-                            <select onchange="setCalendarFilter('filterPersonal', this.value)" class="px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-semibold text-brand-text">
-                                <option value="all" ${cal.filterPersonal === 'all' ? 'selected' : ''}>All Events</option>
-                                <option value="saved" ${cal.filterPersonal === 'saved' ? 'selected' : ''}>Saved Only</option>
-                                <option value="registered" ${cal.filterPersonal === 'registered' ? 'selected' : ''}>Registered Only</option>
-                            </select>
-
-                            <!-- Category Filter -->
-                            <select onchange="setCalendarFilter('filterCategory', this.value)" class="px-3 py-2 rounded-xl bg-brand-softBg border border-brand-border text-xs font-semibold text-brand-text">
-                                <option value="all" ${cal.filterCategory === 'all' ? 'selected' : ''}>All Categories</option>
-                                ${Object.keys(CATEGORY_COLORS).map(c => `<option value="${c}" ${cal.filterCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
-                            </select>
-
-                            <!-- Navigation Arrows -->
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="shiftCalendar(-1)" aria-label="Previous" class="p-2 rounded-xl bg-white border border-brand-border hover:bg-pink-50 text-brand-text">
-                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                                </button>
-                                <button onclick="resetCalendarToday()" class="px-3 py-2 rounded-xl bg-white border border-brand-border hover:bg-pink-50 text-xs font-semibold text-brand-text">
-                                    Today
-                                </button>
-                                <button onclick="shiftCalendar(1)" aria-label="Next" class="p-2 rounded-xl bg-white border border-brand-border hover:bg-pink-50 text-brand-text">
-                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Calendar Grid -->
-                    ${cal.viewMode === 'month' ? renderMonthGrid(year, month, calEvents) : renderWeekGrid(current, calEvents)}
-
-                    <!-- Mobile / Accessible Upcoming List Below Calendar -->
-                    <div class="bg-white rounded-3xl border border-brand-border p-5 sm:p-6 shadow-card">
-                        <h3 class="font-display font-bold text-base text-brand-text mb-3">Events Matching Calendar Filter (${calEvents.length})</h3>
-                        ${calEvents.length === 0 ? `
-                            <p class="text-xs text-brand-muted">No real events with start dates match your current calendar filters.</p>
-                        ` : `
-                            <div class="divide-y divide-brand-border">
-                                ${calEvents.map(ev => `
-                                    <div onclick="openEventModal('${escapeHtml(ev.id)}')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-brand-softBg/60 px-2 rounded-xl transition">
-                                        <div class="min-w-0">
-                                            <p class="text-sm font-bold text-brand-text truncate">${escapeHtml(ev.title)}</p>
-                                            <p class="text-xs text-brand-muted">${formatDateDisplay(ev.start_date)} • ${escapeHtml(ev.category || 'Event')}</p>
-                                        </div>
-                                        <span class="text-xs font-semibold text-brand-pink shrink-0">Details →</span>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        `}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderMonthGrid(year, month, calEvents) {
-            const firstDay = new Date(year, month, 1).getDay();
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            const todayStr = new Date().toDateString();
-            const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-            let cells = '';
-            for (let i = 0; i < firstDay; i++) {
-                cells += `<div class="min-h-[84px] sm:min-h-[115px] bg-brand-softBg/40 border-b border-r border-brand-border p-1.5"></div>`;
-            }
-
-            for (let d = 1; d <= daysInMonth; d++) {
-                const cellDate = new Date(year, month, d);
-                const isToday = cellDate.toDateString() === todayStr;
-                const dayEvents = calEvents.filter(ev => {
-                    const sd = new Date(ev.start_date);
-                    return sd.getFullYear() === year && sd.getMonth() === month && sd.getDate() === d;
-                });
-
-                cells += `
-                    <div class="min-h-[84px] sm:min-h-[115px] bg-white border-b border-r border-brand-border p-1.5 sm:p-2 flex flex-col">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${isToday ? 'brand-gradient text-white' : 'text-brand-text'}">${d}</span>
-                            ${dayEvents.length > 0 ? `<span class="sm:hidden w-2 h-2 rounded-full bg-brand-pink"></span>` : ''}
-                        </div>
-                        <div class="space-y-1 overflow-y-auto max-h-20">
-                            ${dayEvents.map(ev => {
-                                const c = CATEGORY_COLORS[ev.category] || { bg: 'bg-pink-100', text: 'text-pink-800' };
-                                return `
-                                    <button onclick="openEventModal('${escapeHtml(ev.id)}')" class="w-full text-left px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold truncate block ${c.bg} ${c.text} hover:opacity-85 transition">
-                                        ${escapeHtml(ev.title)}
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
+                    </article>
                 `;
-            }
+            }).join('');
 
-            return `
-                <div class="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-card">
-                    <div class="grid grid-cols-7 bg-brand-softBg border-b border-brand-border">
-                        ${weekdays.map(w => `<div class="py-2.5 text-center text-xs font-bold text-brand-muted">${w}</div>`).join('')}
-                    </div>
-                    <div class="grid grid-cols-7">
-                        ${cells}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderWeekGrid(anchorDate, calEvents) {
-            const startOfWeek = new Date(anchorDate);
-            startOfWeek.setDate(anchorDate.getDate() - anchorDate.getDay());
-            const todayStr = new Date().toDateString();
-
-            let cols = '';
-            for (let i = 0; i < 7; i++) {
-                const d = new Date(startOfWeek);
-                d.setDate(startOfWeek.getDate() + i);
-                const isToday = d.toDateString() === todayStr;
-                const dayEvents = calEvents.filter(ev => new Date(ev.start_date).toDateString() === d.toDateString());
-
-                cols += `
-                    <div class="bg-white rounded-2xl border ${isToday ? 'border-brand-pink ring-2 ring-pink-500/15' : 'border-brand-border'} p-3 min-h-[160px]">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-brand-border">
-                            <span class="text-xs font-semibold text-brand-muted">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span>
-                            <span class="text-sm font-bold ${isToday ? 'text-brand-pink' : 'text-brand-text'}">${d.getDate()}</span>
-                        </div>
-                        <div class="space-y-1.5">
-                            ${dayEvents.length === 0 ? `<p class="text-[11px] text-brand-muted/60 italic">No events</p>` : dayEvents.map(ev => `
-                                <button onclick="openEventModal('${escapeHtml(ev.id)}')" class="w-full text-left p-2 rounded-xl bg-brand-softBg border border-brand-border hover:border-brand-pink text-xs font-semibold text-brand-text transition">
-                                    <span class="block truncate">${escapeHtml(ev.title)}</span>
-                                    <span class="text-[10px] text-brand-deepPurple">${escapeHtml(ev.category || '')}</span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">${cols}</div>`;
-        }
-
-        function setCalendarViewMode(mode) {
-            state.calendar.viewMode = mode;
-            renderCurrentView();
-        }
-
-        function setCalendarFilter(key, val) {
-            state.calendar[key] = val;
-            renderCurrentView();
-        }
-
-        function shiftCalendar(delta) {
-            const d = new Date(state.calendar.currentDate);
-            if (state.calendar.viewMode === 'month') {
-                d.setMonth(d.getMonth() + delta);
-            } else {
-                d.setDate(d.getDate() + delta * 7);
-            }
-            state.calendar.currentDate = d;
-            renderCurrentView();
-        }
-
-        function resetCalendarToday() {
-            state.calendar.currentDate = new Date();
-            renderCurrentView();
-        }
-
-        // =========================================================================
-        // 8, 9, 10. PERSONAL HISTORY VIEWS (Saved, Registered, Attended)
-        // =========================================================================
-        function renderSavedEventsView() {
-            const savedList = getFilteredEvents(state.events.filter(ev => getEventUserStatus(ev.id).saved));
-
-            return `
-                <div class="space-y-6">
-                    <div>
-                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-text">Saved Events</h1>
-                        <p class="text-xs sm:text-sm text-brand-muted mt-1">Shortlisted opportunities synced to your private GitHub repository</p>
-                    </div>
-
-                    ${savedList.length === 0 ? renderEmptyState({
-                        icon: 'bookmark',
-                        title: "You haven't saved any events yet.",
-                        subtitle: 'Bookmark hackathons, conferences, or competitions while browsing to review them here.',
-                        actionLabel: 'Explore Opportunities',
-                        actionFn: "navigateTo('all-events')"
-                    }) : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                            ${savedList.map(ev => renderEventCard(ev)).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-        }
-
-        function renderRegisteredEventsView() {
-            const now = new Date();
-            const registeredAll = state.events.filter(ev => getEventUserStatus(ev.id).status === 'registered');
-            const upcomingReg = registeredAll.filter(ev => !ev.start_date || new Date(ev.start_date) >= now);
-            const pastReg = registeredAll.filter(ev => ev.start_date && new Date(ev.start_date) < now);
-
-            return `
-                <div class="space-y-6">
-                    <div>
-                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-text">Registered Events</h1>
-                        <p class="text-xs sm:text-sm text-brand-muted mt-1">Your personal registration log (retained permanently even after event dates pass)</p>
-                    </div>
-
-                    ${registeredAll.length === 0 ? renderEmptyState({
-                        icon: 'check-circle-2',
-                        title: 'Your registered opportunities will appear here.',
-                        subtitle: 'Register on the official event website, then click "Mark Registered" on the event card.',
-                        actionLabel: 'Browse All Events',
-                        actionFn: "navigateTo('all-events')"
-                    }) : `
-                        <div class="space-y-6">
-                            ${upcomingReg.length > 0 ? `
-                                <div class="space-y-3">
-                                    <h2 class="font-display font-bold text-lg text-brand-text">Upcoming Registered (${upcomingReg.length})</h2>
-                                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                                        ${upcomingReg.map(ev => renderEventCard(ev)).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-
-                            ${pastReg.length > 0 ? `
-                                <div class="space-y-3">
-                                    <h2 class="font-display font-bold text-lg text-brand-muted">Past Registered History (${pastReg.length})</h2>
-                                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 opacity-90">
-                                        ${pastReg.map(ev => renderEventCard(ev)).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </div>
-                    `}
-                </div>
-            `;
-        }
-
-        function renderAttendedEventsView() {
-            const attendedList = state.events.filter(ev => getEventUserStatus(ev.id).status === 'attended');
-
-            return `
-                <div class="space-y-6">
-                    <div>
-                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-text">Attended Events</h1>
-                        <p class="text-xs sm:text-sm text-brand-muted mt-1">Verified participation log of hackathons, summits, and meetups you attended</p>
-                    </div>
-
-                    ${attendedList.length === 0 ? renderEmptyState({
-                        icon: 'award',
-                        title: 'No attended events logged yet.',
-                        subtitle: 'After participating in a registered event, mark it as Attended to build your personal track record.',
-                        actionLabel: 'View Registered Events',
-                        actionFn: "navigateTo('registered')"
-                    }) : `
-                        <div class="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-card">
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="bg-brand-softBg border-b border-brand-border text-[11px] font-bold uppercase tracking-wider text-brand-muted">
-                                            <th class="py-3.5 px-5">Event Title</th>
-                                            <th class="py-3.5 px-5">Organizer</th>
-                                            <th class="py-3.5 px-5">Date</th>
-                                            <th class="py-3.5 px-5">Category</th>
-                                            <th class="py-3.5 px-5 text-right">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-brand-border text-sm">
-                                        ${attendedList.map(ev => `
-                                            <tr class="hover:bg-brand-softBg/50 transition">
-                                                <td class="py-4 px-5 font-bold text-brand-text">${escapeHtml(ev.title)}</td>
-                                                <td class="py-4 px-5 text-brand-muted">${escapeHtml(ev.organizer || '—')}</td>
-                                                <td class="py-4 px-5 text-brand-text">${formatDateDisplay(ev.start_date)}</td>
-                                                <td class="py-4 px-5">
-                                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-50 text-brand-deepPurple">${escapeHtml(ev.category || 'General')}</span>
-                                                </td>
-                                                <td class="py-4 px-5 text-right space-x-2">
-                                                    ${ev.official_url ? `<a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-purple hover:underline">Official URL</a>` : ''}
-                                                    <button onclick="setParticipationStatus('${escapeHtml(ev.id)}', 'registered')" class="px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50">
-                                                        Revert Status
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    `}
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 12. SOURCES & MONITORING VIEW
-        // =========================================================================
-        function renderSourcesView() {
-            const activeConnectors = state.sources.filter(s => s.status === 'active').length;
-
-            return `
-                <div class="space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-text">Sources & Monitoring</h1>
-                            <p class="text-xs sm:text-sm text-brand-muted mt-1">
-                                Python scraper connector status across 25 platforms • <strong class="text-brand-text">${activeConnectors}</strong> verified active connectors
-                            </p>
-                        </div>
-                        <button onclick="triggerManualScan()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl brand-gradient text-white text-xs sm:text-sm font-semibold shadow-glow">
-                            <i data-lucide="play" class="w-4 h-4"></i>
-                            Run GitHub Actions Scraper
-                        </button>
-                    </div>
-
-                    <div class="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-card">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-brand-softBg border-b border-brand-border text-[11px] font-bold uppercase tracking-wider text-brand-muted">
-                                        <th class="py-3.5 px-4">Source</th>
-                                        <th class="py-3.5 px-4">Connector Status</th>
-                                        <th class="py-3.5 px-4">Last Scanned</th>
-                                        <th class="py-3.5 px-4">Discovered</th>
-                                        <th class="py-3.5 px-4">Last Scan Result</th>
-                                        <th class="py-3.5 px-4 text-right">Controls</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-brand-border text-xs sm:text-sm">
-                                    ${state.sources.map(src => {
-                                        const isVerifiedActive = src.connector_exists && src.status === 'active';
-                                        const hasError = Boolean(src.error_details);
-                                        return `
-                                            <tr class="hover:bg-brand-softBg/40 transition">
-                                                <td class="py-3.5 px-4">
-                                                    <div class="font-bold text-brand-text">${escapeHtml(src.name)}</div>
-                                                    <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-brand-purple hover:underline">${escapeHtml(src.url)}</a>
-                                                </td>
-                                                <td class="py-3.5 px-4">
-                                                    ${isVerifiedActive ? `
-                                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
-                                                        </span>
-                                                    ` : hasError ? `
-                                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-                                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Error
-                                                        </span>
-                                                    ` : `
-                                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                                                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Not Configured
-                                                        </span>
-                                                    `}
-                                                </td>
-                                                <td class="py-3.5 px-4 text-brand-muted">
-                                                    ${src.last_scanned ? formatDateDisplay(src.last_scanned) : 'Never'}
-                                                </td>
-                                                <td class="py-3.5 px-4 font-bold text-brand-text">
-                                                    ${src.events_discovered || 0}
-                                                </td>
-                                                <td class="py-3.5 px-4">
-                                                    <span class="text-xs ${hasError ? 'text-rose-600 font-semibold' : 'text-brand-muted'}">
-                                                        ${escapeHtml(src.error_details || src.last_result || 'Awaiting connector')}
-                                                    </span>
-                                                </td>
-                                                <td class="py-3.5 px-4 text-right">
-                                                    <label class="inline-flex items-center cursor-pointer">
-                                                        <input type="checkbox" ${src.enabled ? 'checked' : ''} onchange="toggleSourceEnabled('${src.id}', this.checked)" class="sr-only peer">
-                                                        <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-pink relative"></div>
-                                                    </label>
-                                                </td>
-                                            </tr>
-                                        `;
-                                    }).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function toggleSourceEnabled(sourceId, enabled) {
-            const src = state.sources.find(s => s.id === sourceId);
-            if (src) {
-                src.enabled = enabled;
-                showToast('Source Preference Updated', `${src.name} marked as ${enabled ? 'enabled' : 'disabled'} for next GitHub Actions workflow.`, 'info');
-            }
-        }
-
-        // =========================================================================
-        // 13. SETTINGS VIEW
-        // =========================================================================
-        function renderSettingsView() {
-            const s = state.settings;
-            return `
-                <div class="max-w-4xl space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-text">Settings</h1>
-                            <p class="text-xs sm:text-sm text-brand-muted mt-1">Configure your private Crea Events workspace, email digest, and GitHub Actions automation</p>
-                        </div>
-                        <button onclick="saveSettingsForm()" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-sm font-semibold shadow-glow hover:opacity-95 transition">
-                            Save Preferences
-                        </button>
-                    </div>
-
-                    <!-- General Settings -->
-                    <section class="bg-white rounded-3xl border border-brand-border p-6 shadow-card space-y-4">
-                        <h2 class="font-display font-bold text-lg text-brand-text flex items-center gap-2">
-                            <i data-lucide="sliders" class="w-5 h-5 text-brand-pink"></i> General
-                        </h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-brand-muted mb-1">Application Name</label>
-                                <input type="text" value="Crea Events" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-brand-border text-sm font-semibold text-brand-text">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-brand-muted mb-1">Owner Profile Name</label>
-                                <input id="set-owner-name" type="text" value="${escapeHtml(s.ownerName)}" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-softBg border border-brand-border text-sm text-brand-text focus:outline-none focus:border-brand-pink">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-brand-muted mb-1">Timezone</label>
-                                <select id="set-timezone" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-softBg border border-brand-border text-sm text-brand-text">
-                                    <option value="Asia/Kolkata" ${s.timezone === 'Asia/Kolkata' ? 'selected' : ''}>Asia/Kolkata (IST, UTC+05:30)</option>
-                                    <option value="UTC" ${s.timezone === 'UTC' ? 'selected' : ''}>UTC</option>
-                                    <option value="America/New_York" ${s.timezone === 'America/New_York' ? 'selected' : ''}>America/New_York (EST)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-brand-muted mb-1">Date Format</label>
-                                <select id="set-date-format" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-softBg border border-brand-border text-sm text-brand-text">
-                                    <option value="DD MMM YYYY" ${s.dateFormat === 'DD MMM YYYY' ? 'selected' : ''}>DD MMM YYYY (e.g. 07 Dec 2026)</option>
-                                    <option value="YYYY-MM-DD" ${s.dateFormat === 'YYYY-MM-DD' ? 'selected' : ''}>YYYY-MM-DD (ISO)</option>
-                                    <option value="MM/DD/YYYY" ${s.dateFormat === 'MM/DD/YYYY' ? 'selected' : ''}>MM/DD/YYYY</option>
-                                </select>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Email Notifications -->
-                    <section class="bg-white rounded-3xl border border-brand-border p-6 shadow-card space-y-4">
-                        <h2 class="font-display font-bold text-lg text-brand-text flex items-center gap-2">
-                            <i data-lucide="mail" class="w-5 h-5 text-brand-purple"></i> Email Notifications & Daily Digest
-                        </h2>
-                        <div>
-                            <label class="block text-xs font-semibold text-brand-muted mb-1">Notification Email Address</label>
-                            <input id="set-email" type="email" value="${escapeHtml(s.notificationEmail)}" placeholder="you@yourdomain.com" class="w-full max-w-md px-3.5 py-2.5 rounded-xl bg-brand-softBg border border-brand-border text-sm text-brand-text focus:outline-none focus:border-brand-pink">
-                        </div>
-                        <div class="space-y-3 pt-2">
-                            <label class="flex items-center justify-between p-3 rounded-2xl bg-brand-softBg border border-brand-border cursor-pointer">
-                                <div>
-                                    <span class="text-sm font-semibold text-brand-text block">Daily Email Digest</span>
-                                    <span class="text-xs text-brand-muted">Receive a summary of newly scraped events every morning</span>
-                                </div>
-                                <input id="set-daily-digest" type="checkbox" ${s.dailyDigest ? 'checked' : ''} class="w-4 h-4 accent-pink-600">
-                            </label>
-                            <label class="flex items-center justify-between p-3 rounded-2xl bg-brand-softBg border border-brand-border cursor-pointer">
-                                <div>
-                                    <span class="text-sm font-semibold text-brand-text block">New Event Alerts</span>
-                                    <span class="text-xs text-brand-muted">Highlight newly discovered events matching preferred categories</span>
-                                </div>
-                                <input id="set-notify-new" type="checkbox" ${s.notifyNewEvents ? 'checked' : ''} class="w-4 h-4 accent-pink-600">
-                            </label>
-                            <label class="flex items-center justify-between p-3 rounded-2xl bg-brand-softBg border border-brand-border cursor-pointer">
-                                <div>
-                                    <span class="text-sm font-semibold text-brand-text block">Upcoming Deadline Reminders</span>
-                                    <span class="text-xs text-brand-muted">Alert 72 hours before registration deadlines close</span>
-                                </div>
-                                <input id="set-notify-deadlines" type="checkbox" ${s.notifyDeadlines ? 'checked' : ''} class="w-4 h-4 accent-pink-600">
-                            </label>
-                        </div>
-                    </section>
-
-                    <!-- Automation & Data Management -->
-                    <section class="bg-white rounded-3xl border border-brand-border p-6 shadow-card space-y-4">
-                        <h2 class="font-display font-bold text-lg text-brand-text flex items-center gap-2">
-                            <i data-lucide="database" class="w-5 h-5 text-brand-pink"></i> Automation & Data Management
-                        </h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                            <div class="p-3.5 rounded-2xl bg-brand-softBg border border-brand-border">
-                                <span class="text-brand-muted block">Daily Scan Schedule</span>
-                                <strong class="text-brand-text font-semibold mt-0.5 block">${escapeHtml(s.scanSchedule)}</strong>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-brand-softBg border border-brand-border">
-                                <span class="text-brand-muted block">Last Successful Scan</span>
-                                <strong class="text-brand-text font-semibold mt-0.5 block">${state.scanMeta.last_successful_scan ? formatDateDisplay(state.scanMeta.last_successful_scan) : 'None yet'}</strong>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-brand-softBg border border-brand-border">
-                                <span class="text-brand-muted block">Next Scheduled Scan</span>
-                                <strong class="text-brand-text font-semibold mt-0.5 block">${escapeHtml(state.scanMeta.next_scheduled_scan)}</strong>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3 pt-2">
-                            <button onclick="fetchBackendData()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-pink transition">
-                                <i data-lucide="refresh-cw" class="w-4 h-4 text-brand-pink"></i>
-                                Refresh Event Data
-                            </button>
-                            <button onclick="exportPersonalDataJson()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-purple transition">
-                                <i data-lucide="download" class="w-4 h-4 text-brand-purple"></i>
-                                Export Personal Data (JSON)
-                            </button>
-                            <button onclick="openArchitectureModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-50 text-brand-deepPurple text-xs font-semibold hover:bg-purple-100 transition">
-                                <i data-lucide="code" class="w-4 h-4"></i>
-                                PHP & GitHub Bridge Docs
-                            </button>
-                        </div>
-                    </section>
-                </div>
-            `;
-        }
-
-        function saveSettingsForm() {
-            state.settings.ownerName = document.getElementById('set-owner-name')?.value || 'Private Owner';
-            state.settings.timezone = document.getElementById('set-timezone')?.value || 'Asia/Kolkata';
-            state.settings.dateFormat = document.getElementById('set-date-format')?.value || 'DD MMM YYYY';
-            state.settings.notificationEmail = document.getElementById('set-email')?.value || '';
-            state.settings.dailyDigest = Boolean(document.getElementById('set-daily-digest')?.checked);
-            state.settings.notifyNewEvents = Boolean(document.getElementById('set-notify-new')?.checked);
-            state.settings.notifyDeadlines = Boolean(document.getElementById('set-notify-deadlines')?.checked);
-
-            localStorage.setItem('crea_events_settings_v1', JSON.stringify(state.settings));
-            document.getElementById('notif-digest-status').textContent = state.settings.dailyDigest ? 'Enabled' : 'Paused';
-            showToast('Preferences Saved', 'Your Crea Events configuration has been updated.', 'success');
-            renderCurrentView();
-        }
-
-        function exportPersonalDataJson() {
-            const exportPayload = {
-                exported_at: new Date().toISOString(),
-                platform: 'Crea Events',
-                statuses: state.userStatus,
-                settings: state.settings
-            };
-            const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `crea-events-personal-backup-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Export Complete', 'Downloaded personal status & settings backup JSON.', 'success');
-        }
-
-        // =========================================================================
-        // 11. NOTIFICATIONS RENDERING
-        // =========================================================================
-        function renderNotifications() {
-            const listEl = document.getElementById('notif-list');
-            const badgeEl = document.getElementById('notif-badge');
-            const unreadCount = state.notifications.filter(n => !n.read).length;
-
-            if (unreadCount > 0) {
-                badgeEl.textContent = unreadCount;
-                badgeEl.classList.remove('hidden');
-            } else {
-                badgeEl.classList.add('hidden');
-            }
-
-            if (state.notifications.length === 0) {
-                listEl.innerHTML = `
-                    <div class="py-16 px-4 text-center">
-                        <div class="w-12 h-12 rounded-2xl brand-gradient-soft border border-pink-200 flex items-center justify-center text-brand-pink mx-auto mb-3">
-                            <i data-lucide="bell-off" class="w-6 h-6"></i>
-                        </div>
-                        <p class="font-display font-bold text-base text-brand-text">You're all caught up!</p>
-                        <p class="text-xs text-brand-muted mt-1">New discovery alerts, deadline reminders, and scraper errors will appear here.</p>
-                    </div>
-                `;
-            } else {
-                listEl.innerHTML = state.notifications.map(n => `
-                    <div onclick="markNotificationRead('${n.id}')" class="p-3.5 rounded-2xl border transition cursor-pointer ${n.read ? 'bg-white border-brand-border opacity-75' : 'bg-brand-softBg border-pink-200'}">
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="text-xs font-bold text-brand-text">${escapeHtml(n.title)}</span>
-                            ${!n.read ? `<span class="w-2 h-2 rounded-full bg-brand-pink shrink-0 mt-1"></span>` : ''}
-                        </div>
-                        <p class="text-xs text-brand-muted mt-1 leading-relaxed">${escapeHtml(n.message)}</p>
-                        <span class="text-[10px] text-brand-muted mt-1.5 block">${formatRelativeTime(n.time)}</span>
-                    </div>
-                `).join('');
-            }
             lucide.createIcons();
         }
 
-        function markNotificationRead(id) {
-            const item = state.notifications.find(n => n.id === id);
-            if (item) item.read = true;
-            renderNotifications();
-        }
-
-        function markAllNotificationsRead() {
-            state.notifications.forEach(n => n.read = true);
-            renderNotifications();
-        }
-
-        function clearAllNotifications() {
-            state.notifications = [];
-            renderNotifications();
-        }
-
-        // =========================================================================
-        // 14. EMPTY STATE & EVENT DETAILS MODAL
-        // =========================================================================
-        function renderEmptyState({ icon, title, subtitle, actionLabel, actionFn }) {
-            return `
-                <div class="bg-white rounded-3xl border border-brand-border p-10 sm:p-14 text-center shadow-card">
-                    <div class="w-14 h-14 rounded-2xl brand-gradient-soft border border-pink-200 flex items-center justify-center text-brand-deepPink mx-auto mb-4">
-                        <i data-lucide="${icon}" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg sm:text-xl text-brand-text">${escapeHtml(title)}</h3>
-                    <p class="text-xs sm:text-sm text-brand-muted max-w-md mx-auto mt-1.5 leading-relaxed">${escapeHtml(subtitle)}</p>
-                    ${actionLabel ? `
-                        <button onclick="${actionFn}" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl brand-gradient text-white text-xs sm:text-sm font-semibold shadow-glow hover:opacity-95 transition">
-                            ${escapeHtml(actionLabel)}
-                        </button>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        function openEventModal(eventId) {
-            const ev = state.events.find(e => e.id === eventId);
-            if (!ev) return;
-            const st = getEventUserStatus(ev.id);
-            const backdrop = document.getElementById('event-modal-backdrop');
-            const card = document.getElementById('event-modal-card');
-
-            card.innerHTML = `
-                <button onclick="closeEventModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-brand-softBg border border-brand-border text-brand-muted hover:text-brand-pink">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-                <div class="space-y-5">
-                    <div>
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-brand-deepPurple">${escapeHtml(ev.category || 'Event')}</span>
-                        <h2 class="font-display font-extrabold text-2xl text-brand-text mt-3">${escapeHtml(ev.title)}</h2>
-                        <p class="text-sm text-brand-muted mt-1">Organized by <strong class="text-brand-text">${escapeHtml(ev.organizer || 'Unknown')}</strong> • Source: ${escapeHtml(ev.source || 'Direct')}</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-brand-softBg border border-brand-border text-xs">
-                        <div><span class="text-brand-muted block">Start Date</span><strong class="text-brand-text text-sm">${formatDateDisplay(ev.start_date)}</strong></div>
-                        <div><span class="text-brand-muted block">End Date</span><strong class="text-brand-text text-sm">${formatDateDisplay(ev.end_date)}</strong></div>
-                        <div><span class="text-brand-muted block">Registration Deadline</span><strong class="text-brand-deepPink text-sm">${formatDateDisplay(ev.registration_deadline)}</strong></div>
-                        <div><span class="text-brand-muted block">Location & Mode</span><strong class="text-brand-text text-sm">${escapeHtml(ev.mode || 'N/A')} • ${escapeHtml(ev.location || 'TBA')}</strong></div>
-                        <div class="sm:col-span-2"><span class="text-brand-muted block">Eligibility</span><strong class="text-brand-text text-sm">${escapeHtml(ev.eligibility || 'Refer to official registration page')}</strong></div>
-                    </div>
-
-                    ${ev.description ? `
-                        <div>
-                            <h4 class="font-display font-bold text-sm text-brand-text mb-1">Overview</h4>
-                            <p class="text-sm text-brand-muted leading-relaxed">${escapeHtml(ev.description)}</p>
-                        </div>
-                    ` : ''}
-
-                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
-                        <strong>Manual Registration Tracking:</strong> Complete your registration on the official external website first, then update your status below.
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-brand-border">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="toggleSaveEvent('${escapeHtml(ev.id)}'); openEventModal('${escapeHtml(ev.id)}')" class="px-3.5 py-2 rounded-xl border text-xs font-semibold ${st.saved ? 'bg-pink-50 border-pink-300 text-brand-pink' : 'border-brand-border text-brand-text'}">
-                                ${st.saved ? '★ Saved' : '☆ Save Event'}
-                            </button>
-                            <button onclick="setParticipationStatus('${escapeHtml(ev.id)}', 'registered'); openEventModal('${escapeHtml(ev.id)}')" class="px-3.5 py-2 rounded-xl border text-xs font-semibold ${st.status === 'registered' ? 'bg-purple-600 text-white border-purple-600' : 'border-brand-border text-brand-text'}">
-                                Mark as Registered
-                            </button>
-                            <button onclick="setParticipationStatus('${escapeHtml(ev.id)}', 'attended'); openEventModal('${escapeHtml(ev.id)}')" class="px-3.5 py-2 rounded-xl border text-xs font-semibold ${st.status === 'attended' ? 'bg-emerald-600 text-white border-emerald-600' : 'border-brand-border text-brand-text'}">
-                                Mark as Attended
-                            </button>
-                        </div>
-                        ${ev.official_url ? `
-                            <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl brand-gradient text-white text-xs sm:text-sm font-semibold shadow-glow">
-                                Official Website <i data-lucide="external-link" class="w-4 h-4"></i>
-                            </a>
-                        ` : ''}
-                    </div>
-                </div>
-            `;
-
-            backdrop.classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeEventModal() {
-            document.getElementById('event-modal-backdrop').classList.add('hidden');
-        }
-
-        function openArchitectureModal() {
-            document.getElementById('arch-modal-backdrop').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeArchitectureModal() {
-            document.getElementById('arch-modal-backdrop').classList.add('hidden');
-        }
-
-        function copyBackendSnippet() {
-            const code = document.getElementById('php-reference-code')?.textContent || '';
-            const temp = document.createElement('textarea');
-            temp.value = code;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('Copied PHP Bridge Code', 'Ready to deploy in your Hostinger /api/ directory.', 'success');
-        }
-
-        // Initialize Application
         window.addEventListener('DOMContentLoaded', () => {
-            loadSavedPreferences();
-            renderSidebar();
-            updateBottomNavActive();
-            fetchBackendData();
+            loadLocalStatus();
+            loadEvents();
         });
     </script>
 </body>
