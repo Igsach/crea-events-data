@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:00:46.761475+00:00",
+  "updated_at": "2026-12-13T13:46:45.237602+00:00",
   "window_days": 60,
   "total_events": 60,
   "events": [
@@ -17,39 +17,7 @@
       "pricing": "Free",
       "description": "Nerve to Innovate",
       "official_url": "https://innerve-11.devfolio.co/",
-      "discovered_at": "2026-12-12T15:00:43.528582+00:00"
-    },
-    {
-      "id": "unstop-1839664",
-      "title": "Google Gemini image/music creation battle",
-      "organizer": "Mumbai University (MU), Mumbai",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Mumbai",
-      "location": "Mumbai (online)",
-      "start_date": "",
-      "registration_deadline": "2026-12-16T00:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Mumbai University (MU), Mumbai in Mumbai.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/ai-music-battle-mumbai-university-mu-mumbai-1839664",
-      "discovered_at": "2026-12-12T15:00:45.147998+00:00"
-    },
-    {
-      "id": "unstop-1845755",
-      "title": "Google Gemini create a vision board challenge (Image/music)",
-      "organizer": "Mumbai University (MU), Mumbai",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Mumbai",
-      "location": "Mumbai (online)",
-      "start_date": "",
-      "registration_deadline": "2026-12-20T00:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Mumbai University (MU), Mumbai in Mumbai.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/create-a-vision-board-for-2027-earn-swags-mumbai-university-mu-mumbai-1845755",
-      "discovered_at": "2026-12-12T15:00:45.148045+00:00"
+      "discovered_at": "2026-12-13T13:46:41.639340+00:00"
     },
     {
       "id": "unstop-1842139",
@@ -65,7 +33,39 @@
       "pricing": "Free",
       "description": "Competitions hosted by Mumbai University (MU), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/get-questing-mumbai-university-mu-mumbai-1842139",
-      "discovered_at": "2026-12-12T15:00:45.148055+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001135+00:00"
+    },
+    {
+      "id": "unstop-1839664",
+      "title": "Google Gemini image/music creation battle",
+      "organizer": "Mumbai University (MU), Mumbai",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Mumbai",
+      "location": "Mumbai (online)",
+      "start_date": "",
+      "registration_deadline": "2026-12-16T00:00:00+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Mumbai University (MU), Mumbai in Mumbai.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/ai-music-battle-mumbai-university-mu-mumbai-1839664",
+      "discovered_at": "2026-12-13T13:46:44.001158+00:00"
+    },
+    {
+      "id": "unstop-1845755",
+      "title": "Google Gemini create a vision board challenge (Image/music)",
+      "organizer": "Mumbai University (MU), Mumbai",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Mumbai",
+      "location": "Mumbai (online)",
+      "start_date": "",
+      "registration_deadline": "2026-12-20T00:00:00+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Mumbai University (MU), Mumbai in Mumbai.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/create-a-vision-board-for-2027-earn-swags-mumbai-university-mu-mumbai-1845755",
+      "discovered_at": "2026-12-13T13:46:44.001179+00:00"
     },
     {
       "id": "unstop-1822549",
@@ -81,7 +81,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Mumbai University (MU), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/ai-musicimage-generation-competition-mumbai-university-mu-mumbai-1822549",
-      "discovered_at": "2026-12-12T15:00:45.148063+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001187+00:00"
     },
     {
       "id": "unstop-1786992",
@@ -97,7 +97,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Burhani College, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/technova-2027-burhani-college-mumbai-1786992",
-      "discovered_at": "2026-12-12T15:00:45.148070+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001193+00:00"
     },
     {
       "id": "unstop-1820891",
@@ -113,7 +113,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/moot-court-institute-of-chemical-technology-mumbai-1820891",
-      "discovered_at": "2026-12-12T15:00:45.148087+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001206+00:00"
     },
     {
       "id": "unstop-1820904",
@@ -129,7 +129,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/blueprint-institute-of-chemical-technology-mumbai-1820904",
-      "discovered_at": "2026-12-12T15:00:45.148103+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001218+00:00"
     },
     {
       "id": "unstop-1820911",
@@ -145,7 +145,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/cosmecure-institute-of-chemical-technology-mumbai-1820911",
-      "discovered_at": "2026-12-12T15:00:45.148118+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001239+00:00"
     },
     {
       "id": "unstop-1820929",
@@ -161,7 +161,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/pharmquest-institute-of-chemical-technology-mumbai-1820929",
-      "discovered_at": "2026-12-12T15:00:45.148133+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001252+00:00"
     },
     {
       "id": "unstop-1820869",
@@ -177,7 +177,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/socially-defined-problems-institute-of-chemical-technology-mumbai-1820869",
-      "discovered_at": "2026-12-12T15:00:45.148147+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001263+00:00"
     },
     {
       "id": "unstop-1820877",
@@ -193,7 +193,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/upbiz-institute-of-chemical-technology-mumbai-1820877",
-      "discovered_at": "2026-12-12T15:00:45.148161+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001274+00:00"
     },
     {
       "id": "unstop-1800622",
@@ -209,7 +209,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/codathon-vortex-140-institute-of-chemical-technology-mumbai-1800622",
-      "discovered_at": "2026-12-12T15:00:45.148178+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001285+00:00"
     },
     {
       "id": "unstop-1800633",
@@ -225,7 +225,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/papyrus-vortex-140-institute-of-chemical-technology-mumbai-1800633",
-      "discovered_at": "2026-12-12T15:00:45.148195+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001296+00:00"
     },
     {
       "id": "unstop-1820883",
@@ -241,55 +241,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/advent-institute-of-chemical-technology-mumbai-1820883",
-      "discovered_at": "2026-12-12T15:00:45.148221+00:00"
-    },
-    {
-      "id": "unstop-1820888",
-      "title": "Ignite",
-      "organizer": "Institute of chemical technology, Mumbai",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Mumbai",
-      "location": "Mumbai (offline)",
-      "start_date": "",
-      "registration_deadline": "2026-12-17T00:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/ignite-institute-of-chemical-technology-mumbai-1820888",
-      "discovered_at": "2026-12-12T15:00:45.148235+00:00"
-    },
-    {
-      "id": "unstop-1820917",
-      "title": "Gene Auction",
-      "organizer": "Institute of chemical technology, Mumbai",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Mumbai",
-      "location": "Mumbai (offline)",
-      "start_date": "",
-      "registration_deadline": "2026-12-17T00:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/gene-auction-institute-of-chemical-technology-mumbai-1820917",
-      "discovered_at": "2026-12-12T15:00:45.148249+00:00"
-    },
-    {
-      "id": "unstop-1820847",
-      "title": "Ultimate Detectives",
-      "organizer": "Institute of chemical technology, Mumbai",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Mumbai",
-      "location": "Mumbai (offline)",
-      "start_date": "",
-      "registration_deadline": "2026-12-18T00:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/ultimate-detectives-institute-of-chemical-technology-mumbai-1820847",
-      "discovered_at": "2026-12-12T15:00:45.148262+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001311+00:00"
     },
     {
       "id": "unstop-1800631",
@@ -305,7 +257,55 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/junior-idp-vortex-140-institute-of-chemical-technology-mumbai-1800631",
-      "discovered_at": "2026-12-12T15:00:45.148275+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001321+00:00"
+    },
+    {
+      "id": "unstop-1820888",
+      "title": "Ignite",
+      "organizer": "Institute of chemical technology, Mumbai",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Mumbai",
+      "location": "Mumbai (offline)",
+      "start_date": "",
+      "registration_deadline": "2026-12-17T00:00:00+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/ignite-institute-of-chemical-technology-mumbai-1820888",
+      "discovered_at": "2026-12-13T13:46:44.001332+00:00"
+    },
+    {
+      "id": "unstop-1820917",
+      "title": "Gene Auction",
+      "organizer": "Institute of chemical technology, Mumbai",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Mumbai",
+      "location": "Mumbai (offline)",
+      "start_date": "",
+      "registration_deadline": "2026-12-17T00:00:00+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/gene-auction-institute-of-chemical-technology-mumbai-1820917",
+      "discovered_at": "2026-12-13T13:46:44.001346+00:00"
+    },
+    {
+      "id": "unstop-1820847",
+      "title": "Ultimate Detectives",
+      "organizer": "Institute of chemical technology, Mumbai",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Mumbai",
+      "location": "Mumbai (offline)",
+      "start_date": "",
+      "registration_deadline": "2026-12-18T00:00:00+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/ultimate-detectives-institute-of-chemical-technology-mumbai-1820847",
+      "discovered_at": "2026-12-13T13:46:44.001358+00:00"
     },
     {
       "id": "unstop-1821967",
@@ -321,7 +321,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Institute of chemical technology, Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/senior-idp-institute-of-chemical-technology-mumbai-1821967",
-      "discovered_at": "2026-12-12T15:00:45.148289+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001371+00:00"
     },
     {
       "id": "unstop-1826148",
@@ -337,7 +337,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/aureon-when-extraordinary-resonates-icfai-business-school-ibs-mumbai-1826148",
-      "discovered_at": "2026-12-12T15:00:45.148303+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001382+00:00"
     },
     {
       "id": "unstop-1827952",
@@ -353,7 +353,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/mehfil-e-kaizen-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1827952",
-      "discovered_at": "2026-12-12T15:00:45.148310+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001387+00:00"
     },
     {
       "id": "unstop-1827962",
@@ -369,7 +369,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/unplugged-unfiltered-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1827962",
-      "discovered_at": "2026-12-12T15:00:45.148316+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001393+00:00"
     },
     {
       "id": "unstop-1828010",
@@ -385,7 +385,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/pocket-pulse-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1828010",
-      "discovered_at": "2026-12-12T15:00:45.148322+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001397+00:00"
     },
     {
       "id": "unstop-1828012",
@@ -401,7 +401,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/boundary-beats-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1828012",
-      "discovered_at": "2026-12-12T15:00:45.148327+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001402+00:00"
     },
     {
       "id": "unstop-1828033",
@@ -417,7 +417,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/capture-the-rhythm-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1828033",
-      "discovered_at": "2026-12-12T15:00:45.148333+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001407+00:00"
     },
     {
       "id": "unstop-1827958",
@@ -433,7 +433,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/brandcamp360-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1827958",
-      "discovered_at": "2026-12-12T15:00:45.148340+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001414+00:00"
     },
     {
       "id": "unstop-1828019",
@@ -449,7 +449,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/ace-frequency-esports-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1828019",
-      "discovered_at": "2026-12-12T15:00:45.148347+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001419+00:00"
     },
     {
       "id": "unstop-1828014",
@@ -465,7 +465,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/goal-symphony-outdoor-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mumbai-1828014",
-      "discovered_at": "2026-12-12T15:00:45.148354+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001424+00:00"
     },
     {
       "id": "unstop-1827896",
@@ -481,7 +481,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/orbitune-universe-in-every-beat-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-school-ibs-mu-1827896",
-      "discovered_at": "2026-12-12T15:00:45.148362+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001431+00:00"
     },
     {
       "id": "unstop-1827954",
@@ -497,7 +497,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by ICFAI Business School (IBS), Mumbai in Mumbai.",
       "official_url": "https://unstop.com/https://unstop.com/events/the-rhythm-of-capital-markets-in-motion-konflux-2026-musicverse-one-universe-infinite-sounds-icfai-business-schoo-1827954",
-      "discovered_at": "2026-12-12T15:00:45.148368+00:00"
+      "discovered_at": "2026-12-13T13:46:44.001436+00:00"
     },
     {
       "id": "unstop-1842625",
@@ -513,7 +513,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Pune Institute Of Computer Technology (PICT)  Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/techfiesta27-pune-institute-of-computer-technology-pict-pune-1842625",
-      "discovered_at": "2026-12-12T15:00:46.760055+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236349+00:00"
     },
     {
       "id": "unstop-1816502",
@@ -529,7 +529,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/chakravyuh-national-strategy-case-competition-flame-university-pune-1816502",
-      "discovered_at": "2026-12-12T15:00:46.760083+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236373+00:00"
     },
     {
       "id": "unstop-1829148",
@@ -545,7 +545,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/events/nazariya-filmmaking-competition-flame-kurukshetra-2027-flame-university-pune-1829148",
-      "discovered_at": "2026-12-12T15:00:46.760093+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236380+00:00"
     },
     {
       "id": "unstop-1816266",
@@ -561,7 +561,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/inkshetra-article-writing-comeptition-flame-university-pune-1816266",
-      "discovered_at": "2026-12-12T15:00:46.760109+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236392+00:00"
     },
     {
       "id": "unstop-1828361",
@@ -577,7 +577,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/events/pixelate-art-competition-flame-kurukshetra-2027-flame-university-pune-1828361",
-      "discovered_at": "2026-12-12T15:00:46.760116+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236398+00:00"
     },
     {
       "id": "unstop-1827117",
@@ -593,7 +593,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/events/kalam-ki-kala-solo-poetry-competition-flame-kurukshetra-2027-flame-university-pune-1827117",
-      "discovered_at": "2026-12-12T15:00:46.760122+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236403+00:00"
     },
     {
       "id": "unstop-1827506",
@@ -609,7 +609,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/events/drishti-photography-competition-flame-kurukshetra-2027-flame-university-pune-1827506",
-      "discovered_at": "2026-12-12T15:00:46.760128+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236408+00:00"
     },
     {
       "id": "unstop-1841045",
@@ -625,7 +625,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by FLAME University, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/flame-mun27-flame-kurukshetra-2027-flame-university-pune-1841045",
-      "discovered_at": "2026-12-12T15:00:46.760148+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236424+00:00"
     },
     {
       "id": "unstop-1836830",
@@ -641,7 +641,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/smart-mobility-innovation-challenge-2026-army-institute-of-technology-pune-1836830",
-      "discovered_at": "2026-12-12T15:00:46.760157+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236432+00:00"
     },
     {
       "id": "unstop-1836681",
@@ -657,23 +657,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army institute of technology,Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/genesis-6-army-institute-of-technologypune-1836681",
-      "discovered_at": "2026-12-12T15:00:46.760176+00:00"
-    },
-    {
-      "id": "unstop-1799761",
-      "title": "SQL Mania",
-      "organizer": "Army Institute of technology, Pune",
-      "category": "Hackathons",
-      "source": "Unstop",
-      "city": "Pune",
-      "location": "Pune (offline)",
-      "start_date": "",
-      "registration_deadline": "2027-03-05T12:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
-      "official_url": "https://unstop.com/https://unstop.com/hackathons/sql-mania-solutions-2k27-army-institute-of-technology-pune-1799761",
-      "discovered_at": "2026-12-12T15:00:46.760189+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236446+00:00"
     },
     {
       "id": "unstop-1799677",
@@ -689,7 +673,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/imaginate-solutions-2k27-army-institute-of-technology-pune-1799677",
-      "discovered_at": "2026-12-12T15:00:46.760202+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236456+00:00"
     },
     {
       "id": "unstop-1799765",
@@ -705,7 +689,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/crackhunt-solutions-2k27-army-institute-of-technology-pune-1799765",
-      "discovered_at": "2026-12-12T15:00:46.760214+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236465+00:00"
     },
     {
       "id": "unstop-1799775",
@@ -721,7 +705,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/circuit-craft-solutions-2k27-army-institute-of-technology-pune-1799775",
-      "discovered_at": "2026-12-12T15:00:46.760221+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236470+00:00"
     },
     {
       "id": "unstop-1799714",
@@ -737,7 +721,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/events/photography-competition-army-institute-of-technology-pune-1799714",
-      "discovered_at": "2026-12-12T15:00:46.760227+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236475+00:00"
     },
     {
       "id": "unstop-1799800",
@@ -753,7 +737,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/solidworks-solutions-2k27-army-institute-of-technology-pune-1799800",
-      "discovered_at": "2026-12-12T15:00:46.760239+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236484+00:00"
     },
     {
       "id": "unstop-1799789",
@@ -769,7 +753,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/robo-sumo-solutions-2k27-army-institute-of-technology-pune-1799789",
-      "discovered_at": "2026-12-12T15:00:46.760251+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236493+00:00"
     },
     {
       "id": "unstop-1799781",
@@ -785,7 +769,7 @@
       "pricing": "Free",
       "description": "Cultural hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/events/ai-movie-making-competition-solutions-2k27-army-institute-of-technology-pune-1799781",
-      "discovered_at": "2026-12-12T15:00:46.760262+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236501+00:00"
     },
     {
       "id": "unstop-1802089",
@@ -801,7 +785,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/she-code-solutions-2k27-army-institute-of-technology-pune-1802089",
-      "discovered_at": "2026-12-12T15:00:46.760269+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236506+00:00"
     },
     {
       "id": "unstop-1799762",
@@ -817,7 +801,23 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/project-jupyter-solutions-2k27-army-institute-of-technology-pune-1799762",
-      "discovered_at": "2026-12-12T15:00:46.760281+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236515+00:00"
+    },
+    {
+      "id": "unstop-1799761",
+      "title": "SQL Mania",
+      "organizer": "Army Institute of technology, Pune",
+      "category": "Hackathons",
+      "source": "Unstop",
+      "city": "Pune",
+      "location": "Pune (offline)",
+      "start_date": "",
+      "registration_deadline": "2027-03-05T12:00:00+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
+      "official_url": "https://unstop.com/https://unstop.com/hackathons/sql-mania-solutions-2k27-army-institute-of-technology-pune-1799761",
+      "discovered_at": "2026-12-13T13:46:45.236524+00:00"
     },
     {
       "id": "unstop-1799758",
@@ -833,7 +833,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/ethon-solutions-2k27-army-institute-of-technology-pune-1799758",
-      "discovered_at": "2026-12-12T15:00:46.760287+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236528+00:00"
     },
     {
       "id": "unstop-1799719",
@@ -849,7 +849,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/drive-link-solutions-2k27-army-institute-of-technology-pune-1799719",
-      "discovered_at": "2026-12-12T15:00:46.760293+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236533+00:00"
     },
     {
       "id": "unstop-1850647",
@@ -865,7 +865,7 @@
       "pricing": "Free",
       "description": "Hackathons hosted by Army Institute of Technology (AIT), Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/hackathons/bypass-ctf-army-institute-of-technology-ait-pune-1850647",
-      "discovered_at": "2026-12-12T15:00:46.760299+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236538+00:00"
     },
     {
       "id": "unstop-1799769",
@@ -881,7 +881,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/current-clash-solutions-2k27-army-institute-of-technology-pune-1799769",
-      "discovered_at": "2026-12-12T15:00:46.760312+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236548+00:00"
     },
     {
       "id": "unstop-1799785",
@@ -897,39 +897,55 @@
       "pricing": "Free",
       "description": "Competitions hosted by Army Institute of technology, Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/maze-runner-solutions-2k27-army-institute-of-technology-pune-1799785",
-      "discovered_at": "2026-12-12T15:00:46.760325+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236558+00:00"
     },
     {
-      "id": "unstop-1829913",
-      "title": "Humanova",
-      "organizer": "Symbiosis Center for Information Technology (SCIT), Pune",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Pune",
-      "location": "Pune (online)",
-      "start_date": "",
-      "registration_deadline": "2027-01-04T23:59:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Symbiosis Center for Information Technology (SCIT), Pune in Pune.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/humanova-competition-dattansh-2027-symbiosis-center-for-information-technology-scit-pune-1829913",
-      "discovered_at": "2026-12-12T15:00:46.760337+00:00"
-    },
-    {
-      "id": "unstop-1840980",
-      "title": "The Credit League",
-      "organizer": "Symbiosis College of Arts & Commerce (SCAC), Pune",
+      "id": "unstop-1842568",
+      "title": "The Great Bull Challenge",
+      "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
       "category": "Competitions",
       "source": "Unstop",
       "city": "Pune",
       "location": "Pune (offline)",
       "start_date": "",
-      "registration_deadline": "2026-12-17T17:00:00+05:30",
+      "registration_deadline": "2027-01-17T23:59:36+05:30",
       "is_free": true,
       "pricing": "Free",
-      "description": "Competitions hosted by Symbiosis College of Arts & Commerce (SCAC), Pune in Pune.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/the-credit-league-competition-finfusion-30-symbiosis-college-of-arts-commerce-scac-pune-1840980",
-      "discovered_at": "2026-12-12T15:00:46.760352+00:00"
+      "description": "Competitions hosted by Symbiosis Institute of Business Management (SIBM), Pune in Pune.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/the-great-bull-challenge-transcend-2027-sibm-pune-1842568",
+      "discovered_at": "2026-12-13T13:46:45.236566+00:00"
+    },
+    {
+      "id": "unstop-1842564",
+      "title": "Prometheus",
+      "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Pune",
+      "location": "Pune (offline)",
+      "start_date": "",
+      "registration_deadline": "2027-01-17T23:59:47+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Symbiosis Institute of Business Management (SIBM), Pune in Pune.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/prometheus-transcend-2027-sibm-pune-1842564",
+      "discovered_at": "2026-12-13T13:46:45.236574+00:00"
+    },
+    {
+      "id": "unstop-1840332",
+      "title": "Strategia",
+      "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+      "category": "Competitions",
+      "source": "Unstop",
+      "city": "Pune",
+      "location": "Pune (offline)",
+      "start_date": "",
+      "registration_deadline": "2027-01-17T23:59:05+05:30",
+      "is_free": true,
+      "pricing": "Free",
+      "description": "Competitions hosted by Symbiosis Institute of Business Management (SIBM), Pune in Pune.",
+      "official_url": "https://unstop.com/https://unstop.com/competitions/strategia-transcend-2027-sibm-pune-1840332",
+      "discovered_at": "2026-12-13T13:46:45.236582+00:00"
     },
     {
       "id": "unstop-1841838",
@@ -945,23 +961,7 @@
       "pricing": "Free",
       "description": "Competitions hosted by Symbiosis Institute of Management Studies (SIMS), Pune in Pune.",
       "official_url": "https://unstop.com/https://unstop.com/competitions/johari-an-equity-research-competition-symbiosis-institute-of-management-studies-sims-pune-1841838",
-      "discovered_at": "2026-12-12T15:00:46.760361+00:00"
-    },
-    {
-      "id": "unstop-1840994",
-      "title": "Operation Virasat",
-      "organizer": "Symbiosis College of Arts & Commerce (SCAC), Pune",
-      "category": "Competitions",
-      "source": "Unstop",
-      "city": "Pune",
-      "location": "Pune (offline)",
-      "start_date": "",
-      "registration_deadline": "2026-12-17T17:00:00+05:30",
-      "is_free": true,
-      "pricing": "Free",
-      "description": "Competitions hosted by Symbiosis College of Arts & Commerce (SCAC), Pune in Pune.",
-      "official_url": "https://unstop.com/https://unstop.com/competitions/operation-virasat-finfusion-30-symbiosis-college-of-arts-commerce-scac-pune-1840994",
-      "discovered_at": "2026-12-12T15:00:46.760377+00:00"
+      "discovered_at": "2026-12-13T13:46:45.236590+00:00"
     }
   ]
 }
