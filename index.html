@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>Crea Events — Mumbai & Pune Events</title>
+    <title>Crea Events — Mumbai & Pune Opportunities</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -37,6 +37,13 @@
             color: #FFFFFF;
             box-shadow: 0 1px 3px rgba(124, 58, 237, 0.25);
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
         .pb-safe {
             padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
         }
@@ -63,7 +70,7 @@
                     <button onclick="triggerWorkflow()" id="scan-btn-mobile" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-semibold active:scale-95 transition">
                         <i data-lucide="zap" class="w-3.5 h-3.5"></i> Scan
                     </button>
-                    <button onclick="loadEvents()" id="refresh-btn-mobile" title="Refresh" class="inline-flex items-center justify-center p-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold active:scale-95">
+                    <button onclick="loadEvents()" title="Refresh" class="inline-flex items-center justify-center p-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold active:scale-95">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -91,7 +98,7 @@
                         id="search-input"
                         type="text"
                         oninput="setSearch(this.value)"
-                        placeholder="Search hackathon, event..."
+                        placeholder="Search grants, hackathons, Luma..."
                         class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-purple-500 transition"
                     />
                 </div>
@@ -107,10 +114,21 @@
             </div>
         </div>
 
-        <!-- Status Toast Banner (Hidden until Scan Now is clicked) -->
+        <!-- Source Filter Bar (All Sources, Devfolio, Luma, Unstop, Meetup, Eventbrite, Startup Grants) -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setSource('all')" data-source="all" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">All Sources</button>
+            <button onclick="setSource('Devfolio')" data-source="Devfolio" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Devfolio</button>
+            <button onclick="setSource('Luma')" data-source="Luma" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Luma</button>
+            <button onclick="setSource('Unstop')" data-source="Unstop" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Unstop</button>
+            <button onclick="setSource('Meetup')" data-source="Meetup" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Meetup</button>
+            <button onclick="setSource('Eventbrite')" data-source="Eventbrite" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Eventbrite</button>
+            <button onclick="setSource('Startup Grants')" data-source="Startup Grants" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Startup Grants & Web</button>
+        </div>
+
+        <!-- Status Toast Banner -->
         <div id="scan-banner" class="hidden bg-purple-50 border-t border-purple-100 px-4 py-2 text-center text-xs font-medium text-purple-800"></div>
 
-        <!-- Desktop Tab Bar (Hidden on Mobile because Mobile uses Bottom App Navigation) -->
+        <!-- Desktop Tab Bar -->
         <div class="hidden sm:flex max-w-6xl mx-auto px-6 pb-2.5 items-center gap-2">
             <button onclick="setTab('all')" data-tab="all" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">
                 All Events (<span class="count-all">0</span>)
@@ -126,9 +144,7 @@
 
     <!-- Main Cards Container -->
     <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6">
-        <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            <!-- Event cards render here -->
-        </div>
+        <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </main>
 
     <!-- Mobile App-Style Fixed Bottom Navigation Bar -->
@@ -138,12 +154,10 @@
                 <i data-lucide="compass" class="w-5 h-5"></i>
                 <span>Events (<span class="count-all">0</span>)</span>
             </button>
-
             <button onclick="setTab('saved')" data-mobile-tab="saved" class="mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95">
                 <i data-lucide="bookmark" class="w-5 h-5"></i>
                 <span>Saved (<span class="count-saved">0</span>)</span>
             </button>
-
             <button onclick="setTab('registered')" data-mobile-tab="registered" class="mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                 <span>Registered (<span class="count-registered">0</span>)</span>
@@ -154,14 +168,14 @@
     <script>
         const state = {
             events: [],
-            city: 'all',      // 'all' | 'Mumbai' | 'Pune'
-            tab: 'all',       // 'all' | 'saved' | 'registered'
+            city: 'all',
+            source: 'all',
+            tab: 'all',
             search: '',
-            userStatus: {},   // Saved locally in browser LocalStorage + Cookies
+            userStatus: {},
             loading: true
         };
 
-        // Load saved/registered status from browser storage
         function loadLocalStatus() {
             try {
                 const raw = localStorage.getItem('crea_simple_status');
@@ -195,16 +209,13 @@
             render();
         }
 
-        // Load real events directly from data/events.json
         async function loadEvents() {
             state.loading = true;
             render();
 
             try {
                 let res = await fetch('./data/events.json?t=' + Date.now());
-                if (!res.ok) {
-                    res = await fetch('/api/events');
-                }
+                if (!res.ok) res = await fetch('/api/events');
                 if (res.ok) {
                     const json = await res.json();
                     state.events = Array.isArray(json.events) ? json.events : (Array.isArray(json) ? json : []);
@@ -219,6 +230,11 @@
 
         function setCity(city) {
             state.city = city;
+            render();
+        }
+
+        function setSource(src) {
+            state.source = src;
             render();
         }
 
@@ -246,7 +262,7 @@
             if (dBtn) dBtn.disabled = true;
             if (mBtn) mBtn.disabled = true;
 
-            showBanner('Triggering GitHub Actions workflow to fetch next 60 days Mumbai & Pune events...');
+            showBanner('Triggering GitHub Actions workflow across Devfolio, Luma, Unstop, Meetup, Eventbrite & Startup Grants...');
 
             try {
                 const res = await fetch('/api/scan-now', { method: 'POST' });
@@ -268,7 +284,7 @@
         }
 
         function formatDate(iso) {
-            if (!iso) return 'TBA';
+            if (!iso) return 'Check Link';
             const d = new Date(iso);
             if (isNaN(d.getTime())) return iso;
             return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -284,7 +300,6 @@
         }
 
         function render() {
-            // Update City Slider UI
             document.querySelectorAll('.city-btn').forEach(btn => {
                 const active = btn.getAttribute('data-city') === state.city;
                 btn.className = `city-btn flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
@@ -292,16 +307,23 @@
                 }`;
             });
 
-            // Filter events by Mumbai / Pune
-            const cityEvents = state.events.filter(ev => {
-                const text = [ev.city, ev.location, ev.title, ev.description].filter(Boolean).join(' ').toLowerCase();
-                if (state.city === 'all') {
-                    return text.includes('mumbai') || text.includes('pune') || (!ev.city && !ev.location);
-                }
-                return text.includes(state.city.toLowerCase());
+            document.querySelectorAll('.source-btn').forEach(btn => {
+                const active = btn.getAttribute('data-source') === state.source;
+                btn.className = `source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
+                    active ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-gray-600 border-gray-200 hover:border-purple-300'
+                }`;
             });
 
-            // Update counts across both Desktop & Mobile Bottom Nav
+            const cityEvents = state.events.filter(ev => {
+                const text = [ev.city, ev.location, ev.title, ev.description].filter(Boolean).join(' ').toLowerCase();
+                if (state.city !== 'all' && !text.includes(state.city.toLowerCase())) return false;
+                if (state.source !== 'all') {
+                    const srcText = `${ev.source || ''} ${ev.category || ''}`.toLowerCase();
+                    if (!srcText.includes(state.source.toLowerCase())) return false;
+                }
+                return true;
+            });
+
             const allCount = cityEvents.length;
             const savedCount = cityEvents.filter(e => getStatus(e.id).saved).length;
             const regCount = cityEvents.filter(e => getStatus(e.id).registered).length;
@@ -310,7 +332,6 @@
             document.querySelectorAll('.count-saved').forEach(el => el.textContent = savedCount);
             document.querySelectorAll('.count-registered').forEach(el => el.textContent = regCount);
 
-            // Update Desktop Tab UI
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const active = btn.getAttribute('data-tab') === state.tab;
                 btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
@@ -318,7 +339,6 @@
                 }`;
             });
 
-            // Update Mobile Bottom App Nav UI
             document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
                 const active = btn.getAttribute('data-mobile-tab') === state.tab;
                 btn.className = `mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95 ${
@@ -329,21 +349,16 @@
             const grid = document.getElementById('cards-grid');
 
             if (state.loading) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-16 text-center text-sm text-gray-500">
-                        Loading Mumbai & Pune events...
-                    </div>
-                `;
+                grid.innerHTML = `<div class="col-span-full py-16 text-center text-sm text-gray-500">Loading Mumbai & Pune events...</div>`;
                 return;
             }
 
-            // Apply Tab & Search filter
             const visibleEvents = cityEvents.filter(ev => {
                 const st = getStatus(ev.id);
                 if (state.tab === 'saved' && !st.saved) return false;
                 if (state.tab === 'registered' && !st.registered) return false;
                 if (state.search) {
-                    const hay = [ev.title, ev.organizer, ev.category, ev.location, ev.description].filter(Boolean).join(' ').toLowerCase();
+                    const hay = [ev.title, ev.organizer, ev.category, ev.source, ev.location, ev.description].filter(Boolean).join(' ').toLowerCase();
                     if (!hay.includes(state.search)) return false;
                 }
                 return true;
@@ -358,7 +373,7 @@
                         </div>
                         <h3 class="font-display font-bold text-lg text-gray-900">No events found for ${escapeHtml(cityLabel)}</h3>
                         <p class="text-xs sm:text-sm text-gray-500 mt-1.5 leading-relaxed">
-                            Once your Python scraper adds real Mumbai & Pune events to <code class="text-purple-700 font-semibold">data/events.json</code>, they will appear here automatically.
+                            Click <strong>Scan Now</strong> or switch source filters to view opportunities across Devfolio, Luma, Unstop, Meetup, Eventbrite & Startup Grants.
                         </p>
                     </div>
                 `;
@@ -368,17 +383,16 @@
 
             grid.innerHTML = visibleEvents.map(ev => {
                 const st = getStatus(ev.id);
-                const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase() === 'free';
-                const priceText = ev.pricing ? ev.pricing : (ev.is_free === false ? 'Paid' : (ev.is_free === true ? 'Free' : 'Check Link'));
+                const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase().includes('free');
+                const priceText = ev.pricing ? ev.pricing : (ev.is_free === false ? 'Paid' : 'Check Link');
 
                 return `
                     <article class="card-clean rounded-2xl p-5 flex flex-col justify-between">
                         <div>
-                            <!-- Category, Fee & Save -->
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
-                                        ${escapeHtml(ev.category || 'Event')}
+                                        ${escapeHtml(ev.source || ev.category || 'Event')}
                                     </span>
                                     <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
                                         ${escapeHtml(priceText)}
@@ -390,22 +404,19 @@
                                 </button>
                             </div>
 
-                            <!-- Title & Organizer -->
                             <h2 class="font-display font-bold text-base sm:text-lg text-gray-900 leading-snug">
                                 ${escapeHtml(ev.title)}
                             </h2>
                             <p class="text-xs font-medium text-gray-500 mt-1">
-                                ${escapeHtml(ev.organizer || 'Organizer')} ${ev.source ? `• <span class="text-purple-600">${escapeHtml(ev.source)}</span>` : ''}
+                                ${escapeHtml(ev.organizer || 'Organizer')} • <span class="text-purple-600">${escapeHtml(ev.category || 'Opportunity')}</span>
                             </p>
 
-                            <!-- Short Info -->
                             ${ev.description ? `
                                 <p class="text-xs text-gray-600 mt-2.5 leading-relaxed line-clamp-3">
                                     ${escapeHtml(ev.description)}
                                 </p>
                             ` : ''}
 
-                            <!-- Key Details Box -->
                             <div class="mt-4 p-3 rounded-xl bg-gray-50 border border-gray-200/80 space-y-1.5 text-xs">
                                 <div class="flex items-center justify-between">
                                     <span class="text-gray-500">Location:</span>
@@ -416,13 +427,12 @@
                                     <span class="font-semibold text-gray-900">${formatDate(ev.start_date)}</span>
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-gray-500">Last Date:</span>
+                                    <span class="text-gray-500">Deadline:</span>
                                     <span class="font-semibold text-purple-700">${formatDate(ev.registration_deadline)}</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Bottom Actions: Mark Registered + Direct Registration Link -->
                         <div class="mt-4 pt-3.5 border-t border-gray-100 flex items-center gap-2">
                             <button onclick="toggleRegistered('${escapeHtml(ev.id)}')" class="px-3 py-2.5 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                                 st.registered
