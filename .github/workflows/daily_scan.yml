@@ -1,38 +1,37 @@
-name: Crea Events Daily Discovery Scan
+name: Daily Event Scan
 
 on:
-  schedule:
-    # रोज सकाळी 06:00 IST (00:30 UTC)
-    - cron: '30 0 * * *'
-  workflow_dispatch: # Hostinger वरील 'Scan Now' बटणासाठी
+schedule:
+- cron: '30 0 * * *' # दररोज सकाळी 6:00 AM IST
+workflow_dispatch:
 
 permissions:
-  contents: write
+contents: write
 
 jobs:
-  scrape-events:
-    runs-on: ubuntu-latest
+scrape-events:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v4
 
-    steps:
-      - name: Checkout Private Repository
-        uses: actions/checkout@v4
+  - name: Set up Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+  - name: Install Python dependencies & Playwright Chromium
+    run: |
+      pip install -r scraper/requirements.txt
+      playwright install chromium --with-deps
 
-      - name: Install Dependencies
-        run: |
-          pip install -r scraper/requirements.txt
+  - name: Run Crea Events Multi-Source Scraper
+    run: python scraper/main.py
 
-      - name: Run Crea Events Scraper
-        run: |
-          python scraper/main.py
-
-      - name: Commit & Push Updated JSON Data
-        run: |
-          git config --global user.name "Crea Events Bot"
-          git config --global user.email "bot@crea-events.local"
-          git add data/*.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update discovered events [skip ci]" && git push)
+  - name: Commit and push updated events.json
+    run: |
+      git config --local user.email "github-actions[bot]@users.noreply.github.com"
+      git config --local user.name "github-actions[bot]"
+      git add data/events.json
+      git diff --staged --quiet || git commit -m "chore(data): update Mumbai & Pune events"
+      git push
