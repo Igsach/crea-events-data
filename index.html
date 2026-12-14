@@ -112,7 +112,9 @@
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
                 </button>
             </div>
-        <!-- Source Filter Bar (All Sources, Devfolio, Luma, Unstop, Meetup, Eventbrite, Company Events, Startup Grants) -->
+        </div>
+
+        <!-- Source Filter Bar -->
         <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button onclick="setSource('all')" data-source="all" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">All Sources</button>
             <button onclick="toggleAddedToday()" id="today-filter-btn" class="px-3 py-1 rounded-full text-[11px] font-semibold border bg-white text-gray-600 border-gray-200 hover:border-purple-300 transition whitespace-nowrap">✨ Added Today (<span id="count-today">0</span>)</button>
@@ -166,6 +168,10 @@
     </nav>
 
     <script>
+        const DATA_URL = 'https://raw.githubusercontent.com/Igsach/crea-events-data/main/data/events.json';
+        const ACTIONS_URL = 'https://github.com/Igsach/crea-events-data/actions';
+        const STORAGE_KEY = 'crea_events_local_status_v1';
+
         const state = {
             events: [],
             city: 'all',
@@ -194,7 +200,134 @@
                    d.getMonth() === now.getMonth() &&
                    d.getDate() === now.getDate();
         }
-// ... existing code ... -->
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'Check Link';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        function showBanner(msg) {
+            const banner = document.getElementById('scan-banner');
+            if (!banner) return;
+            banner.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window._bannerTimer);
+            window._bannerTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 6000);
+        }
+
+        function loadLocalStatus() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    state.userStatus = JSON.parse(raw) || {};
+                }
+            } catch (e) {
+                state.userStatus = {};
+            }
+        }
+
+        function saveLocalStatus() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.userStatus));
+                document.cookie = `${STORAGE_KEY}=${encodeURIComponent(JSON.stringify(state.userStatus))}; path=/; max-age=31536000; SameSite=Lax`;
+            } catch (e) {
+                console.warn('Could not persist local status:', e);
+            }
+        }
+
+        function getStatus(id) {
+            return state.userStatus[id] || { saved: false, registered: false };
+        }
+
+        function toggleSave(id) {
+            const cur = getStatus(id);
+            state.userStatus[id] = { ...cur, saved: !cur.saved };
+            saveLocalStatus();
+            render();
+        }
+
+        function toggleRegistered(id) {
+            const cur = getStatus(id);
+            state.userStatus[id] = { ...cur, registered: !cur.registered };
+            saveLocalStatus();
+            render();
+        }
+
+        async function loadEvents() {
+            state.loading = true;
+            render();
+
+            const endpoints = [
+                `/api/events?t=${Date.now()}`,
+                `${DATA_URL}?t=${Date.now()}`,
+                `data/events.json?t=${Date.now()}`
+            ];
+
+            let loaded = false;
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const list = Array.isArray(data) ? data : (data.events || []);
+                    state.events = list.map((ev, idx) => ({
+                        ...ev,
+                        id: ev.id || `ev-${idx}-${(ev.title || '').slice(0, 12)}`
+                    }));
+                    loaded = true;
+                    break;
+                } catch (err) {
+                    continue;
+                }
+            }
+
+            if (!loaded) {
+                state.events = [];
+            }
+
+            state.loading = false;
+            render();
+        }
+
+        async function triggerWorkflow() {
+            showBanner('Triggering GitHub Actions event scan...');
+            try {
+                const res = await fetch('/api/scan-now', { method: 'POST' });
+                if (res.ok) {
+                    showBanner('Scan started! Reloading fresh events in 40 seconds...');
+                    setTimeout(loadEvents, 40000);
+                    return;
+                }
+            } catch (e) {
+                // Fallback to opening GitHub Actions directly
+            }
+            window.open(ACTIONS_URL, '_blank', 'noopener,noreferrer');
+            showBanner('Opened GitHub Actions — click "Run workflow", then click Refresh here.');
+        }
+
+        function setCity(city) {
+            state.city = city;
+            render();
+        }
+
         function setSource(src) {
             state.source = src;
             render();
@@ -206,7 +339,23 @@
         }
 
         function setTab(tab) {
-// ... existing code ... -->
+            state.tab = tab;
+            render();
+        }
+
+        function setSearch(val) {
+            state.search = (val || '').trim().toLowerCase();
+            render();
+        }
+
+        function render() {
+            document.querySelectorAll('.city-btn').forEach(btn => {
+                const active = btn.getAttribute('data-city') === state.city;
+                btn.className = `city-btn flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    active ? 'pill-active' : 'text-gray-600 hover:text-gray-900'
+                }`;
+            });
+
             document.querySelectorAll('.source-btn').forEach(btn => {
                 const active = btn.getAttribute('data-source') === state.source;
                 btn.className = `source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
@@ -221,7 +370,21 @@
                 }`;
             }
 
-            const cityEvents = state.events.filter(ev => {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === state.tab;
+                btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                    active ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'text-gray-600 hover:bg-gray-100'
+                }`;
+            });
+
+            document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-mobile-tab') === state.tab;
+                btn.className = `mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95 ${
+                    active ? 'text-purple-600' : 'text-gray-500 hover:text-gray-900'
+                }`;
+            });
+
+            const filteredBase = state.events.filter(ev => {
                 const text = [ev.city, ev.location, ev.title, ev.description].filter(Boolean).join(' ').toLowerCase();
                 if (state.city !== 'all' && !text.includes(state.city.toLowerCase())) return false;
                 if (state.source !== 'all') {
@@ -232,17 +395,64 @@
                 return true;
             });
 
-            const allCount = cityEvents.length;
+            const allCount = filteredBase.length;
             const todayCount = state.events.filter(e => isAddedToday(e.discovered_at)).length;
-            const savedCount = cityEvents.filter(e => getStatus(e.id).saved).length;
-            const regCount = cityEvents.filter(e => getStatus(e.id).registered).length;
+            const savedCount = filteredBase.filter(e => getStatus(e.id).saved).length;
+            const regCount = filteredBase.filter(e => getStatus(e.id).registered).length;
 
             const todayCountEl = document.getElementById('count-today');
             if (todayCountEl) todayCountEl.textContent = todayCount;
             document.querySelectorAll('.count-all').forEach(el => el.textContent = allCount);
             document.querySelectorAll('.count-saved').forEach(el => el.textContent = savedCount);
             document.querySelectorAll('.count-registered').forEach(el => el.textContent = regCount);
-// ... existing code ... -->
+
+            let visibleEvents = filteredBase.filter(ev => {
+                const st = getStatus(ev.id);
+                if (state.tab === 'saved' && !st.saved) return false;
+                if (state.tab === 'registered' && !st.registered) return false;
+
+                if (state.search) {
+                    const hay = [ev.title, ev.organizer, ev.category, ev.source, ev.city, ev.location, ev.description]
+                        .filter(Boolean)
+                        .join(' ')
+                        .toLowerCase();
+                    if (!hay.includes(state.search)) return false;
+                }
+                return true;
+            });
+
+            const grid = document.getElementById('cards-grid');
+            if (!grid) return;
+
+            if (state.loading) {
+                grid.innerHTML = Array(6).fill(0).map(() => `
+                    <div class="card-clean rounded-2xl p-5 animate-pulse">
+                        <div class="h-4 w-24 bg-gray-200 rounded mb-3"></div>
+                        <div class="h-5 w-4/5 bg-gray-200 rounded mb-2"></div>
+                        <div class="h-4 w-1/2 bg-gray-100 rounded mb-4"></div>
+                        <div class="h-10 w-full bg-gray-100 rounded-xl"></div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+                return;
+            }
+
+            if (visibleEvents.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full card-clean rounded-2xl p-10 text-center max-w-md mx-auto my-6">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-search" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-gray-900 mb-1">No events found</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            Try clearing filters or click <strong>Scan Now</strong> to fetch the latest Mumbai & Pune opportunities.
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
             grid.innerHTML = visibleEvents.map(ev => {
                 const st = getStatus(ev.id);
                 const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase().includes('free');
@@ -267,7 +477,46 @@
                                         ${escapeHtml(priceText)}
                                     </span>
                                 </div>
-// ... existing code ... -->
+
+                                <button onclick="toggleSave('${escapeHtml(ev.id)}')" title="Save Event" class="p-1.5 rounded-lg border transition ${st.saved ? 'bg-purple-50 border-purple-300 text-purple-700' : 'bg-white border-gray-200 text-gray-400 hover:text-purple-600'}">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${st.saved ? 'fill-purple-600' : ''}"></i>
+                                </button>
+                            </div>
+
+                            <h2 class="font-display font-bold text-base text-gray-900 leading-snug mb-1.5">
+                                ${escapeHtml(ev.title)}
+                            </h2>
+
+                            <p class="text-xs text-gray-500 mb-3">
+                                ${escapeHtml(ev.organizer || 'Organizer')} • <span class="text-purple-700 font-medium">${escapeHtml(ev.category || 'Event')}</span>
+                            </p>
+
+                            <div class="space-y-1.5 text-xs text-gray-600 bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+                                    <span>Event: <strong class="text-gray-900">${escapeHtml(formatDate(ev.start_date))}</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+                                    <span>Deadline: <strong class="text-gray-900">${escapeHtml(formatDate(ev.registration_deadline))}</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+                                    <span class="truncate">${escapeHtml(ev.location || ev.city || 'Mumbai / Pune')}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <button onclick="toggleRegistered('${escapeHtml(ev.id)}')" class="px-3 py-2.5 rounded-xl text-xs font-semibold border transition inline-flex items-center gap-1.5 ${
+                                st.registered
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                    : 'bg-white text-gray-700 border-gray-200 hover:border-purple-300'
+                            }">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                ${st.registered ? 'Registered' : 'Mark Reg'}
+                            </button>
+
                             ${cleanHref ? `
                                 <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5 shadow-xs transition">
                                     Register Link <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
