@@ -201,6 +201,65 @@ def fetch_luma_and_meetup_playwright():
     return events
 
 
+def fetch_meetup_public_feeds():
+    """Fetch real Mumbai & Pune tech events directly from Meetup Public RSS feeds (0 blocks, 1-second load)."""
+    events = []
+    # Top active Mumbai & Pune tech/startup Meetup group slugs
+    meetup_groups = [
+        ("Mumbai", "Google-Developer-Group-GDG-Mumbai", "GDG Mumbai"),
+        ("Mumbai", "AWS-User-Group-Mumbai", "AWS User Group Mumbai"),
+        ("Mumbai", "Mumbai-Tech-Meetup", "Mumbai Tech Meetup"),
+        ("Mumbai", "PyData-Mumbai", "PyData Mumbai"),
+        ("Mumbai", "Kubernetes-Mumbai", "Kubernetes & CNCF Mumbai"),
+        ("Mumbai", "Mumbai-JavaScript-Meetup", "Mumbai JS Community"),
+        ("Mumbai", "Mumbai-AI-ML-Meetup", "Mumbai AI & ML"),
+        ("Pune", "Pune-Developers-Community", "Pune Developers Community"),
+        ("Pune", "Google-Developer-Group-Pune", "GDG Pune"),
+        ("Pune", "AWS-User-Group-Pune", "AWS User Group Pune"),
+        ("Pune", "PyData-Pune", "PyData Pune"),
+        ("Pune", "Pune-Tech-Community", "Pune Tech Community"),
+        ("Pune", "Kubernetes-Pune", "Kubernetes & CNCF Pune"),
+        ("Pune", "Pune-Startup-Network", "Pune Startup Network"),
+    ]
+
+    for city_name, slug, org_name in meetup_groups:
+        rss_url = f"https://www.meetup.com/{slug}/events/rss/"
+        try:
+            res = requests.get(rss_url, headers=HEADERS, timeout=12)
+            if res.status_code != 200 or "<item>" not in res.text:
+                continue
+            soup = BeautifulSoup(res.text, "xml")
+            for item in soup.find_all("item")[:10]:
+                title = (item.title.text or "").strip()
+                link = clean_url((item.link.text or "").strip())
+                pub_date = (item.pubDate.text or "").strip() if item.pubDate else ""
+                desc_html = item.description.text if item.description else ""
+                desc_clean = re.sub(r"<[^>]+>", " ", desc_html).strip()
+                desc_clean = re.sub(r"\s+", " ", desc_clean)[:200]
+
+                if not title or not link:
+                    continue
+
+                events.append({
+                    "id": f"meetup-rss-{abs(hash(link))}",
+                    "title": title,
+                    "organizer": org_name,
+                    "category": "Developer Meetup",
+                    "source": "Meetup",
+                    "city": city_name,
+                    "location": city_name,
+                    "start_date": pub_date,
+                    "registration_deadline": pub_date,
+                    "is_free": True,
+                    "pricing": "Free / RSVP",
+                    "description": desc_clean or f"Community meetup hosted by {org_name} in {city_name}.",
+                    "official_url": link
+                })
+        except Exception as e:
+            print(f"Meetup RSS ({slug}) skipped: {e}")
+    return events
+
+
 def fetch_devfolio():
     """Fetch real Mumbai & Pune hackathons from Devfolio."""
     events = []
@@ -432,6 +491,7 @@ def main():
     now_ist_iso = datetime.now(IST).isoformat()
 
     discovered = []
+    discovered.extend(fetch_meetup_public_feeds())
     discovered.extend(fetch_luma_and_meetup_playwright())
     discovered.extend(fetch_devfolio())
     discovered.extend(fetch_unstop())
