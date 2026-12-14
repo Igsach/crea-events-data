@@ -6,6 +6,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 from dateutil import parser as date_parser
 from bs4 import BeautifulSoup
 import requests
+from playwright.sync_api import sync_playwright
 
 OUTPUT_FILE = "data/events.json"
 LOOKAHEAD_DAYS = 60
@@ -19,17 +20,15 @@ HEADERS = {
 
 
 def clean_url(raw_url: str) -> str:
-    """Fix double-prefixed URLs like https://unstop.com/https://unstop.com/... and Google redirect wrappers."""
+    """Fix double-prefixed URLs and Google redirect wrappers."""
     if not raw_url:
         return ""
     u = str(raw_url).strip()
 
-    # Fix duplicated protocol inside URL (e.g., https://unstop.com/https://unstop.com/...)
     second_http = u.find("http", 8)
     if second_http != -1:
         u = u[second_http:]
 
-    # Unwrap Google redirect links if present
     if "google.com/url?" in u:
         parsed = parse_qs(urlparse(u).query)
         if "q" in parsed and parsed["q"]:
@@ -40,7 +39,7 @@ def clean_url(raw_url: str) -> str:
 
     if not u.startswith("https://") or "undefined" in u or "null" in u:
         return ""
-    return u
+    return u.split("?")[0] if ("lu.ma/" in u or "meetup.com/" in u) else u
 
 
 def detect_city(text: str) -> str:
@@ -70,6 +69,136 @@ def is_within_next_60_days(date_str: str) -> bool:
         return now <= dt <= limit
     except Exception:
         return True
+
+
+def fetch_luma_and_meetup_playwright():
+    """Use real Headless Chromium to load & scroll Luma and Meetup pages for Mumbai & Pune."""
+    events = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent=HEADERS["User-Agent"],
+                viewport={"width": 1280, "height": 900},
+                locale="en-IN"
+            )
+            page = context.new_page()
+
+            # 1. Scrape Luma Mumbai & Pune
+            for city_name, slug in [("Mumbai", "mumbai"), ("Pune", "pune")]:
+                try:
+                    page.goto(f"https://lu.ma/{slug}", wait_until="networkidle", timeout=35000)
+                    for _ in range(4):
+                        page.mouse.wheel(0, 2200)
+                        page.wait_for_timeout(1200)
+
+                    # Extract JSON-LD structured events if present
+                    ld_scripts = page.locator('script[type="application/ld+json"]').all_inner_texts()
+                    for raw_json in ld_scripts:
+                        try:
+                            data = json.loads(raw_json)
+                            items = data if isinstance(data, list) else data.get("itemListElement", [data])
+                            for entry in items:
+                                ev = entry.get("item", entry)
+                                if ev.get("@type") != "Event":
+                                    continue
+                                title = (ev.get("name") or "").strip()
+                                official_url = clean_url(ev.get("url") or "")
+                                start_dt = ev.get("startDate") or ""
+                                if not title or not official_url or not is_within_next_60_days(start_dt):
+                                    continue
+                                org = (ev.get("organizer") or {}).get("name") or "Luma Host"
+                                events.append({
+                                    "id": f"luma-{abs(hash(official_url))}",
+                                    "title": title,
+                                    "organizer": org,
+                                    "category": "Tech & Startup Meetup",
+                                    "source": "Luma",
+                                    "city": city_name,
+                                    "location": city_name,
+                                    "start_date": start_dt,
+                                    "registration_deadline": start_dt,
+                                    "is_free": True,
+                                    "pricing": "Free / RSVP",
+                                    "description": f"Hosted by {org} in {city_name} on Luma.",
+                                    "official_url": official_url
+                                })
+                        except Exception:
+                            continue
+
+                    # Fallback anchor scan on Luma page
+                    anchors = page.locator("a[href]").all()
+                    for a in anchors:
+                        href = a.get_attribute("href") or ""
+                        text = (a.inner_text() or "").strip().split("\n")[0].strip()
+                        if not text or len(text) < 6 or len(text) > 120:
+                            continue
+                        if href.startswith("/") and len(href) > 4 and not any(x in href for x in ["/mumbai", "/pune", "/signin", "/create", "/discover", "/pricing", "/ios", "/android"]):
+                            full_url = clean_url(f"https://lu.ma{href}")
+                            if full_url:
+                                events.append({
+                                    "id": f"luma-{abs(hash(full_url))}",
+                                    "title": text,
+                                    "organizer": "Luma Community",
+                                    "category": "Tech & Startup Meetup",
+                                    "source": "Luma",
+                                    "city": city_name,
+                                    "location": city_name,
+                                    "start_date": "",
+                                    "registration_deadline": "",
+                                    "is_free": True,
+                                    "pricing": "Free / RSVP",
+                                    "description": f"Upcoming Luma event in {city_name}.",
+                                    "official_url": full_url
+                                })
+                except Exception as e:
+                    print(f"Playwright Luma ({city_name}) error: {e}")
+
+            # 2. Scrape Meetup Mumbai & Pune
+            meetup_targets = [
+                ("Mumbai", "https://www.meetup.com/find/?location=in--Mumbai&source=EVENTS&categoryId=546"),
+                ("Pune", "https://www.meetup.com/find/?location=in--Pune&source=EVENTS&categoryId=546")
+            ]
+            for city_name, m_url in meetup_targets:
+                try:
+                    page.goto(m_url, wait_until="domcontentloaded", timeout=35000)
+                    page.wait_for_timeout(3000)
+                    for _ in range(4):
+                        page.mouse.wheel(0, 2400)
+                        page.wait_for_timeout(1300)
+
+                    links = page.locator('a[href*="/events/"]').all()
+                    for a in links:
+                        href = a.get_attribute("href") or ""
+                        if "/events/" not in href:
+                            continue
+                        full_url = clean_url(href if href.startswith("http") else f"https://www.meetup.com{href}")
+                        lines = [ln.strip() for ln in (a.inner_text() or "").split("\n") if ln.strip()]
+                        title = max(lines, key=len) if lines else ""
+                        if not full_url or len(title) < 8 or "find" in full_url:
+                            continue
+                        events.append({
+                            "id": f"meetup-{abs(hash(full_url))}",
+                            "title": title[:140],
+                            "organizer": f"Meetup {city_name}",
+                            "category": "Developer Meetup",
+                            "source": "Meetup",
+                            "city": city_name,
+                            "location": city_name,
+                            "start_date": "",
+                            "registration_deadline": "",
+                            "is_free": True,
+                            "pricing": "Free / RSVP",
+                            "description": f"Tech & developer community meetup in {city_name}.",
+                            "official_url": full_url
+                        })
+                except Exception as e:
+                    print(f"Playwright Meetup ({city_name}) error: {e}")
+
+            browser.close()
+    except Exception as e:
+        print(f"Playwright startup error: {e}")
+    return events
 
 
 def fetch_devfolio():
@@ -138,7 +267,6 @@ def fetch_unstop():
                 region = row.get("region") or ""
                 city = detect_city(f"{title} {org} {region}") or query_city
 
-                # Unstop sometimes returns full URL inside seo_url or public_url
                 candidate = (row.get("public_url") or row.get("seo_url") or "").strip()
                 if candidate.startswith("http"):
                     official_url = clean_url(candidate)
@@ -182,85 +310,6 @@ def fetch_unstop():
                 })
         except Exception as e:
             print(f"Unstop ({query_city}) error: {e}")
-    return events
-
-
-def fetch_luma_and_meetup():
-    """Fetch Luma & Meetup Mumbai/Pune events via API + public RSS/Index feeds."""
-    events = []
-    # 1. Try Luma Public API
-    for city_name, slug in [("Mumbai", "mumbai"), ("Pune", "pune")]:
-        try:
-            res = requests.get(
-                f"https://api.lu.ma/discover/get-paginated-events?place_slug={slug}&pagination_limit=30",
-                headers=HEADERS,
-                timeout=15
-            )
-            if res.status_code == 200:
-                for entry in res.json().get("entries", []):
-                    ev = entry.get("event", {})
-                    title = (ev.get("name") or "").strip()
-                    ev_url = (ev.get("url") or "").strip()
-                    official_url = clean_url(ev_url if ev_url.startswith("http") else f"https://lu.ma/{ev_url.lstrip('/')}")
-                    start_dt = ev.get("start_at") or ""
-                    if not title or not official_url or not is_within_next_60_days(start_dt):
-                        continue
-                    hosts = entry.get("hosts") or []
-                    org = hosts[0].get("name") if hosts else "Luma Community"
-                    events.append({
-                        "id": f"luma-{ev.get('api_id') or abs(hash(official_url))}",
-                        "title": title,
-                        "organizer": org,
-                        "category": "Tech & Startup Meetup",
-                        "source": "Luma",
-                        "city": city_name,
-                        "location": city_name,
-                        "start_date": start_dt,
-                        "registration_deadline": start_dt,
-                        "is_free": True,
-                        "pricing": "Free / RSVP",
-                        "description": f"Hosted by {org} in {city_name} on Luma.",
-                        "official_url": official_url
-                    })
-        except Exception as e:
-            print(f"Luma API ({city_name}) error: {e}")
-
-    # 2. Index Discovery for Luma (lu.ma) & Meetup (meetup.com) Mumbai/Pune pages
-    platform_queries = [
-        ("Luma", "Tech & Startup", "site:lu.ma+(Mumbai+OR+Pune)"),
-        ("Meetup", "Developer Meetup", "site:meetup.com/+(Mumbai+OR+Pune)+events")
-    ]
-    for source_label, cat_label, q in platform_queries:
-        rss_url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
-        try:
-            res = requests.get(rss_url, headers=HEADERS, timeout=18)
-            if res.status_code != 200:
-                continue
-            soup = BeautifulSoup(res.text, "xml")
-            for item in soup.find_all("item")[:15]:
-                title = (item.title.text or "").split(" - ")[0].strip()
-                link = clean_url(item.link.text or "")
-                city = detect_city(title) or "Mumbai & Pune"
-                if not title or not link:
-                    continue
-                events.append({
-                    "id": f"{source_label.lower()}-{abs(hash(title))}",
-                    "title": title,
-                    "organizer": f"{source_label} Host",
-                    "category": cat_label,
-                    "source": source_label,
-                    "city": city,
-                    "location": city,
-                    "start_date": "",
-                    "registration_deadline": "",
-                    "is_free": True,
-                    "pricing": "Free / RSVP",
-                    "description": f"Upcoming {source_label} session in {city}.",
-                    "official_url": link
-                })
-        except Exception as e:
-            print(f"{source_label} discovery error: {e}")
-
     return events
 
 
@@ -318,7 +367,7 @@ def fetch_eventbrite():
 
 
 def fetch_company_events_and_grants():
-    """Fetch Big Tech Company Events (Google, AWS, Microsoft, NVIDIA, GitHub, Meta) & Startup Grants in Mumbai/Pune."""
+    """Fetch Big Tech Company Events & Startup Grants in Mumbai/Pune."""
     events = []
     queries = [
         ("Company Events", "Company Tech Event", "(Google+OR+AWS+OR+Microsoft+OR+NVIDIA+OR+GitHub+OR+Meta)+(developer+OR+AI+OR+cloud+OR+summit)+(Mumbai+OR+Pune)"),
@@ -364,7 +413,6 @@ def fetch_company_events_and_grants():
 
 
 def load_existing_discovery_dates():
-    """Preserve original discovered_at timestamps so 'Added Today' badge is 100% accurate."""
     existing_map = {}
     if os.path.exists(OUTPUT_FILE):
         try:
@@ -384,9 +432,9 @@ def main():
     now_ist_iso = datetime.now(IST).isoformat()
 
     discovered = []
+    discovered.extend(fetch_luma_and_meetup_playwright())
     discovered.extend(fetch_devfolio())
     discovered.extend(fetch_unstop())
-    discovered.extend(fetch_luma_and_meetup())
     discovered.extend(fetch_eventbrite())
     discovered.extend(fetch_company_events_and_grants())
 
@@ -401,11 +449,9 @@ def main():
         key = re.sub(r"\W+", "", (ev.get("title") or "").lower())
         if len(key) >= 5 and key not in seen:
             seen.add(key)
-            # Keep original discovered_at if seen before, else mark as discovered right now
             ev["discovered_at"] = existing_dates.get(key, now_ist_iso)
             unique_events.append(ev)
 
-    # Sort newly discovered today first, then by upcoming start_date
     today_prefix = datetime.now(IST).strftime("%Y-%m-%d")
     unique_events.sort(
         key=lambda x: (
