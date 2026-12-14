@@ -112,17 +112,17 @@
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
                 </button>
             </div>
-        </div>
-
-        <!-- Source Filter Bar (All Sources, Devfolio, Luma, Unstop, Meetup, Eventbrite, Startup Grants) -->
+        <!-- Source Filter Bar (All Sources, Devfolio, Luma, Unstop, Meetup, Eventbrite, Company Events, Startup Grants) -->
         <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button onclick="setSource('all')" data-source="all" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">All Sources</button>
+            <button onclick="toggleAddedToday()" id="today-filter-btn" class="px-3 py-1 rounded-full text-[11px] font-semibold border bg-white text-gray-600 border-gray-200 hover:border-purple-300 transition whitespace-nowrap">✨ Added Today (<span id="count-today">0</span>)</button>
             <button onclick="setSource('Devfolio')" data-source="Devfolio" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Devfolio</button>
             <button onclick="setSource('Luma')" data-source="Luma" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Luma</button>
             <button onclick="setSource('Unstop')" data-source="Unstop" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Unstop</button>
             <button onclick="setSource('Meetup')" data-source="Meetup" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Meetup</button>
             <button onclick="setSource('Eventbrite')" data-source="Eventbrite" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Eventbrite</button>
-            <button onclick="setSource('Startup Grants')" data-source="Startup Grants" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Startup Grants & Web</button>
+            <button onclick="setSource('Company Events')" data-source="Company Events" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Company Events</button>
+            <button onclick="setSource('Startup Grants')" data-source="Startup Grants" class="source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap">Startup Grants</button>
         </div>
 
         <!-- Status Toast Banner -->
@@ -170,149 +170,56 @@
             events: [],
             city: 'all',
             source: 'all',
+            onlyToday: false,
             tab: 'all',
             search: '',
             userStatus: {},
             loading: true
         };
 
-        function loadLocalStatus() {
-            try {
-                const raw = localStorage.getItem('crea_simple_status');
-                if (raw) state.userStatus = JSON.parse(raw);
-            } catch (e) {}
+        function sanitizeUrl(raw) {
+            if (!raw) return '';
+            let u = String(raw).trim();
+            const secondHttp = u.indexOf('http', 8);
+            if (secondHttp !== -1) u = u.slice(secondHttp);
+            return u.startsWith('http') ? u : '';
         }
 
-        function saveLocalStatus() {
-            try {
-                const str = JSON.stringify(state.userStatus);
-                localStorage.setItem('crea_simple_status', str);
-                document.cookie = `crea_simple_status=${encodeURIComponent(str)}; path=/; max-age=31536000; SameSite=Lax`;
-            } catch (e) {}
+        function isAddedToday(discoveredAt) {
+            if (!discoveredAt) return false;
+            const d = new Date(discoveredAt);
+            if (isNaN(d.getTime())) return false;
+            const now = new Date();
+            return d.getFullYear() === now.getFullYear() &&
+                   d.getMonth() === now.getMonth() &&
+                   d.getDate() === now.getDate();
         }
-
-        function getStatus(id) {
-            return state.userStatus[id] || { saved: false, registered: false };
-        }
-
-        function toggleSaved(id) {
-            const cur = getStatus(id);
-            state.userStatus[id] = { ...cur, saved: !cur.saved };
-            saveLocalStatus();
-            render();
-        }
-
-        function toggleRegistered(id) {
-            const cur = getStatus(id);
-            state.userStatus[id] = { ...cur, registered: !cur.registered };
-            saveLocalStatus();
-            render();
-        }
-
-        async function loadEvents() {
-            state.loading = true;
-            render();
-
-            try {
-                let res = await fetch('./data/events.json?t=' + Date.now());
-                if (!res.ok) res = await fetch('/api/events');
-                if (res.ok) {
-                    const json = await res.json();
-                    state.events = Array.isArray(json.events) ? json.events : (Array.isArray(json) ? json : []);
-                }
-            } catch (e) {
-                state.events = [];
-            } finally {
-                state.loading = false;
-                render();
-            }
-        }
-
-        function setCity(city) {
-            state.city = city;
-            render();
-        }
-
+// ... existing code ... -->
         function setSource(src) {
             state.source = src;
             render();
         }
 
+        function toggleAddedToday() {
+            state.onlyToday = !state.onlyToday;
+            render();
+        }
+
         function setTab(tab) {
-            state.tab = tab;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            render();
-        }
-
-        function setSearch(val) {
-            state.search = val.trim().toLowerCase();
-            render();
-        }
-
-        function showBanner(msg) {
-            const el = document.getElementById('scan-banner');
-            if (!el) return;
-            el.innerHTML = msg;
-            el.classList.remove('hidden');
-        }
-
-        async function triggerWorkflow() {
-            const dBtn = document.getElementById('scan-btn-desktop');
-            const mBtn = document.getElementById('scan-btn-mobile');
-            if (dBtn) dBtn.disabled = true;
-            if (mBtn) mBtn.disabled = true;
-
-            showBanner('Triggering GitHub Actions workflow across Devfolio, Luma, Unstop, Meetup, Eventbrite & Startup Grants...');
-
-            try {
-                const res = await fetch('/api/scan-now', { method: 'POST' });
-                if (res.ok) {
-                    showBanner('Workflow started! Auto-refreshing events in 45 seconds...');
-                    setTimeout(() => {
-                        loadEvents();
-                        showBanner('Feed refreshed with latest Mumbai & Pune events!');
-                    }, 45000);
-                } else {
-                    throw new Error('API trigger unavailable');
-                }
-            } catch (e) {
-                showBanner('Opening GitHub Actions — click "Run workflow", then hit Refresh after 40s! <a href="https://github.com/Igsach/crea-events-data/actions" target="_blank" class="underline font-bold ml-1">Open Actions &rarr;</a>');
-            } finally {
-                if (dBtn) dBtn.disabled = false;
-                if (mBtn) mBtn.disabled = false;
-            }
-        }
-
-        function formatDate(iso) {
-            if (!iso) return 'Check Link';
-            const d = new Date(iso);
-            if (isNaN(d.getTime())) return iso;
-            return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function render() {
-            document.querySelectorAll('.city-btn').forEach(btn => {
-                const active = btn.getAttribute('data-city') === state.city;
-                btn.className = `city-btn flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    active ? 'pill-active' : 'text-gray-600 hover:text-gray-900'
-                }`;
-            });
-
+// ... existing code ... -->
             document.querySelectorAll('.source-btn').forEach(btn => {
                 const active = btn.getAttribute('data-source') === state.source;
                 btn.className = `source-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
                     active ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-gray-600 border-gray-200 hover:border-purple-300'
                 }`;
             });
+
+            const todayBtn = document.getElementById('today-filter-btn');
+            if (todayBtn) {
+                todayBtn.className = `px-3 py-1 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
+                    state.onlyToday ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-gray-600 border-gray-200 hover:border-emerald-300'
+                }`;
+            }
 
             const cityEvents = state.events.filter(ev => {
                 const text = [ev.city, ev.location, ev.title, ev.description].filter(Boolean).join(' ').toLowerCase();
@@ -321,76 +228,38 @@
                     const srcText = `${ev.source || ''} ${ev.category || ''}`.toLowerCase();
                     if (!srcText.includes(state.source.toLowerCase())) return false;
                 }
+                if (state.onlyToday && !isAddedToday(ev.discovered_at)) return false;
                 return true;
             });
 
             const allCount = cityEvents.length;
+            const todayCount = state.events.filter(e => isAddedToday(e.discovered_at)).length;
             const savedCount = cityEvents.filter(e => getStatus(e.id).saved).length;
             const regCount = cityEvents.filter(e => getStatus(e.id).registered).length;
 
+            const todayCountEl = document.getElementById('count-today');
+            if (todayCountEl) todayCountEl.textContent = todayCount;
             document.querySelectorAll('.count-all').forEach(el => el.textContent = allCount);
             document.querySelectorAll('.count-saved').forEach(el => el.textContent = savedCount);
             document.querySelectorAll('.count-registered').forEach(el => el.textContent = regCount);
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                const active = btn.getAttribute('data-tab') === state.tab;
-                btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
-                    active ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'text-gray-600 hover:bg-gray-100'
-                }`;
-            });
-
-            document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
-                const active = btn.getAttribute('data-mobile-tab') === state.tab;
-                btn.className = `mobile-tab-btn relative flex flex-col items-center justify-center gap-1 text-xs font-semibold transition active:scale-95 ${
-                    active ? 'text-purple-600' : 'text-gray-500 hover:text-gray-800'
-                }`;
-            });
-
-            const grid = document.getElementById('cards-grid');
-
-            if (state.loading) {
-                grid.innerHTML = `<div class="col-span-full py-16 text-center text-sm text-gray-500">Loading Mumbai & Pune events...</div>`;
-                return;
-            }
-
-            const visibleEvents = cityEvents.filter(ev => {
-                const st = getStatus(ev.id);
-                if (state.tab === 'saved' && !st.saved) return false;
-                if (state.tab === 'registered' && !st.registered) return false;
-                if (state.search) {
-                    const hay = [ev.title, ev.organizer, ev.category, ev.source, ev.location, ev.description].filter(Boolean).join(' ').toLowerCase();
-                    if (!hay.includes(state.search)) return false;
-                }
-                return true;
-            });
-
-            if (visibleEvents.length === 0) {
-                const cityLabel = state.city === 'all' ? 'Mumbai & Pune' : state.city;
-                grid.innerHTML = `
-                    <div class="col-span-full card-clean rounded-2xl p-8 sm:p-10 text-center max-w-lg mx-auto my-6">
-                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-3">
-                            <i data-lucide="calendar-search" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-gray-900">No events found for ${escapeHtml(cityLabel)}</h3>
-                        <p class="text-xs sm:text-sm text-gray-500 mt-1.5 leading-relaxed">
-                            Click <strong>Scan Now</strong> or switch source filters to view opportunities across Devfolio, Luma, Unstop, Meetup, Eventbrite & Startup Grants.
-                        </p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
+// ... existing code ... -->
             grid.innerHTML = visibleEvents.map(ev => {
                 const st = getStatus(ev.id);
                 const isFree = ev.is_free === true || (ev.pricing || '').toLowerCase().includes('free');
                 const priceText = ev.pricing ? ev.pricing : (ev.is_free === false ? 'Paid' : 'Check Link');
+                const addedToday = isAddedToday(ev.discovered_at);
+                const cleanHref = sanitizeUrl(ev.official_url);
 
                 return `
-                    <article class="card-clean rounded-2xl p-5 flex flex-col justify-between">
+                    <article class="card-clean rounded-2xl p-5 flex flex-col justify-between ${addedToday ? 'ring-1 ring-purple-300' : ''}">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex flex-wrap items-center gap-1.5">
+                                    ${addedToday ? `
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-purple-600 text-white">
+                                            Added Today
+                                        </span>
+                                    ` : ''}
                                     <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
                                         ${escapeHtml(ev.source || ev.category || 'Event')}
                                     </span>
@@ -398,53 +267,9 @@
                                         ${escapeHtml(priceText)}
                                     </span>
                                 </div>
-
-                                <button onclick="toggleSaved('${escapeHtml(ev.id)}')" title="Save Event" class="p-2 rounded-xl border transition ${st.saved ? 'bg-purple-50 border-purple-300 text-purple-600' : 'bg-white border-gray-200 text-gray-400 hover:text-purple-600'}">
-                                    <i data-lucide="bookmark" class="w-4 h-4 ${st.saved ? 'fill-current' : ''}"></i>
-                                </button>
-                            </div>
-
-                            <h2 class="font-display font-bold text-base sm:text-lg text-gray-900 leading-snug">
-                                ${escapeHtml(ev.title)}
-                            </h2>
-                            <p class="text-xs font-medium text-gray-500 mt-1">
-                                ${escapeHtml(ev.organizer || 'Organizer')} • <span class="text-purple-600">${escapeHtml(ev.category || 'Opportunity')}</span>
-                            </p>
-
-                            ${ev.description ? `
-                                <p class="text-xs text-gray-600 mt-2.5 leading-relaxed line-clamp-3">
-                                    ${escapeHtml(ev.description)}
-                                </p>
-                            ` : ''}
-
-                            <div class="mt-4 p-3 rounded-xl bg-gray-50 border border-gray-200/80 space-y-1.5 text-xs">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-gray-500">Location:</span>
-                                    <span class="font-semibold text-gray-900 text-right">${escapeHtml(ev.location || ev.city || 'Mumbai / Pune')}</span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <span class="text-gray-500">Event Date:</span>
-                                    <span class="font-semibold text-gray-900">${formatDate(ev.start_date)}</span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <span class="text-gray-500">Deadline:</span>
-                                    <span class="font-semibold text-purple-700">${formatDate(ev.registration_deadline)}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 pt-3.5 border-t border-gray-100 flex items-center gap-2">
-                            <button onclick="toggleRegistered('${escapeHtml(ev.id)}')" class="px-3 py-2.5 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
-                                st.registered
-                                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                                    : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
-                            }">
-                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                                ${st.registered ? 'Registered' : 'Mark Registered'}
-                            </button>
-
-                            ${ev.official_url ? `
-                                <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5 shadow-xs transition">
+// ... existing code ... -->
+                            ${cleanHref ? `
+                                <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5 shadow-xs transition">
                                     Register Link <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 </a>
                             ` : `
