@@ -2,7 +2,7 @@ name: Daily Event Scan
 
 on:
 schedule:
-- cron: '30 0 * * *' # दररोज सकाळी 6:00 AM IST
+- cron: '30 0 * * *' # दररोज सकाळी 6:00 AM
 workflow_dispatch:
 
 permissions:
